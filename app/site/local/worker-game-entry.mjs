@@ -79,6 +79,7 @@ async function initialize(message){
  globalThis.__aimRenderComplete=(at,running)=>{globalThis.__aimNativeLink?.frameEnd();healthFrames++;frameTimes.push({at:performance.timeOrigin+at,running});dom.commitFX();flush();};
  globalThis.__aimRenderStop=()=>send({type:'batch',refs:{},frames:[{at:Date.now(),running:false}]});
  globalThis.__aimShot=shot=>send({type:'shot',shot:wire(shot)});
+ globalThis.__aimCrosshairPos=sample=>send({type:'crosshair-pos',sample});
  setInterval(()=>flush(),16);
  send({type:'ready'});
 }

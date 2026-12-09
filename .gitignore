@@ -21,3 +21,10 @@ Desktop.ini
 .DS_Store
 .vscode/
 .idea/
+
+# Local runtime cache and performance captures
+/test-data/
+
+# .NET build intermediates
+/app/tools/vrf-extractor/bin/
+/app/tools/vrf-extractor/obj/

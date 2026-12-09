@@ -1,0 +1,508 @@
+{
+ "item": {
+  "name": "Angle Hold — Wide Swing vs. Jiggle",
+  "description": "Defensive crosshair placement drill: step out from safe defender cover and hold staggered peek corners while randomized attackers either tight-jiggle or wide-swing past the wall. Each round picks 7 of 12 spots.",
+  "shareCode": "c4055a1400000104",
+  "sceneKey": "set-c4055a1400000104",
+  "mapId": null,
+  "type": "basic",
+  "sort": 8,
+  "status": 1,
+  "featured": false,
+  "playCount": 0,
+  "createTime": "2026-12-07 18:25:00",
+  "updateTime": "2026-12-07 18:25:00"
+ },
+ "scene": {
+  "name": "Angle Hold — Wide Swing vs. Jiggle",
+  "description": "Defensive crosshair placement drill: step out from safe defender cover and hold staggered peek corners while randomized attackers either tight-jiggle or wide-swing past the wall. Each round picks 7 of 12 spots.",
+  "shareCode": "c4055a1400000104",
+  "sceneKey": "set-c4055a1400000104",
+  "authorNickname": "open-aim",
+  "authorUid": "local",
+  "blockCount": 14,
+  "createTime": "2026-12-07 18:25:00",
+  "updateTime": "2026-12-07 18:25:00",
+  "schemaVersion": 2,
+  "sceneHash": "c4055a1400000104",
+  "doc": {
+   "schemaVersion": 2,
+   "meta": {
+    "id": "set-c4055a1400000104",
+    "name": "Angle Hold — Wide Swing vs. Jiggle",
+    "seed": 40550104,
+    "createdAt": 0
+   },
+   "environment": {
+    "skyColor": "#a4bac4",
+    "fogNear": 30,
+    "fogFar": 90,
+    "ambientIntensity": 1.35,
+    "keyLightIntensity": 1.65,
+    "lightingVersion": 2,
+    "fogEnabled": false,
+    "studioArenaSize": 36
+   },
+   "blocks": [
+    {
+     "id": "ground",
+     "shape": "box",
+     "position": { "x": 0, "y": -0.2, "z": 0 },
+     "rotationY": 0,
+     "size": { "x": 22, "y": 0.4, "z": 36 },
+     "collidable": true,
+     "color": "#8f8d82",
+     "surface": "tile",
+     "surfaceStyle": "crates-floor",
+     "surfaceScale": 2.4,
+     "surfaceSeam": "#aba89b"
+    },
+    {
+     "id": "arena-left",
+     "shape": "box",
+     "position": { "x": -11.15, "y": 2.5, "z": 0 },
+     "rotationY": 0,
+     "size": { "x": 0.3, "y": 5, "z": 36.6 },
+     "collidable": true,
+     "color": "#4f5151",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.2,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "arena-right",
+     "shape": "box",
+     "position": { "x": 11.15, "y": 2.5, "z": 0 },
+     "rotationY": 0,
+     "size": { "x": 0.3, "y": 5, "z": 36.6 },
+     "collidable": true,
+     "color": "#4f5151",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.2,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "arena-back",
+     "shape": "box",
+     "position": { "x": 0, "y": 2.5, "z": -18.15 },
+     "rotationY": 0,
+     "size": { "x": 22, "y": 5, "z": 0.3 },
+     "collidable": true,
+     "color": "#4f5151",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.2,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "arena-front",
+     "shape": "box",
+     "position": { "x": 0, "y": 2.5, "z": 18.15 },
+     "rotationY": 0,
+     "size": { "x": 22, "y": 5, "z": 0.3 },
+     "collidable": true,
+     "color": "#4f5151",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.2,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "def-cover-left",
+     "shape": "box",
+     "position": { "x": -6.0, "y": 2.0, "z": 10.5 },
+     "rotationY": 0,
+     "size": { "x": 10.0, "y": 4.0, "z": 0.6 },
+     "collidable": true,
+     "color": "#5a5d5e",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.2,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "def-cover-right",
+     "shape": "box",
+     "position": { "x": 7.5, "y": 2.0, "z": 10.5 },
+     "rotationY": 0,
+     "size": { "x": 7.0, "y": 4.0, "z": 0.6 },
+     "collidable": true,
+     "color": "#5a5d5e",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.2,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "def-pillar",
+     "shape": "box",
+     "position": { "x": 1.6, "y": 1.9, "z": 6.2 },
+     "rotationY": 0,
+     "size": { "x": 2.2, "y": 3.8, "z": 1.2 },
+     "collidable": true,
+     "color": "#606364",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 2.6,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "peek-wall-close-l",
+     "shape": "box",
+     "position": { "x": -6.8, "y": 2.0, "z": 2.2 },
+     "rotationY": 0,
+     "size": { "x": 6.6, "y": 4.0, "z": 0.8 },
+     "collidable": true,
+     "color": "#5a5d5e",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.0,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "peek-wall-mid-r",
+     "shape": "box",
+     "position": { "x": 6.5, "y": 2.0, "z": -2.5 },
+     "rotationY": 0,
+     "size": { "x": 7.2, "y": 4.0, "z": 0.8 },
+     "collidable": true,
+     "color": "#5a5d5e",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.0,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "peek-wall-deep-l",
+     "shape": "box",
+     "position": { "x": -6.2, "y": 2.0, "z": -7.8 },
+     "rotationY": 0,
+     "size": { "x": 7.6, "y": 4.0, "z": 0.8 },
+     "collidable": true,
+     "color": "#5a5d5e",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.0,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "mid-box-cover",
+     "shape": "box",
+     "position": { "x": -1.2, "y": 0.65, "z": -4.5 },
+     "rotationY": 0,
+     "size": { "x": 2.2, "y": 1.3, "z": 1.6 },
+     "collidable": true,
+     "color": "#4f6b5a",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 2.0,
+     "surfaceSeam": "#9fb3a6"
+    },
+    {
+     "id": "right-elev-platform",
+     "shape": "box",
+     "position": { "x": 6.8, "y": 0.7, "z": -10.5 },
+     "rotationY": 0,
+     "size": { "x": 7.4, "y": 1.4, "z": 4.6 },
+     "collidable": true,
+     "color": "#7c7a70",
+     "surface": "tile",
+     "surfaceStyle": "crates-floor",
+     "surfaceScale": 2.4,
+     "surfaceSeam": "#aba89b"
+    },
+    {
+     "id": "back-cover",
+     "shape": "box",
+     "position": { "x": -0.5, "y": 1.8, "z": -13.5 },
+     "rotationY": 0,
+     "size": { "x": 2.4, "y": 3.6, "z": 1.2 },
+     "collidable": true,
+     "color": "#606364",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 2.6,
+     "surfaceSeam": "#b8b8ad"
+    }
+   ],
+   "playerSpawn": {
+    "position": { "x": -7.5, "y": 0, "z": 13.0 },
+    "yaw": -1.1
+   },
+   "spawners": [
+    {
+     "id": "spawner-1",
+     "name": "Close Left Wide Swing",
+     "kind": "fixed",
+     "actorTemplateId": "actor-1",
+     "position": { "x": -4.6, "y": 0, "z": 0.2 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-2",
+     "name": "Close Left Tight Jiggle",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": { "x": -3.2, "y": 0, "z": 0.8 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-3",
+     "name": "Close Right Lane Jiggle",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": { "x": 6.8, "y": 0, "z": 3.5 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-4",
+     "name": "Mid Right Wide Swing",
+     "kind": "fixed",
+     "actorTemplateId": "actor-1",
+     "position": { "x": 4.2, "y": 0, "z": -4.6 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-5",
+     "name": "Mid Right Tight Jiggle",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": { "x": 2.6, "y": 0, "z": -3.9 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-6",
+     "name": "Mid Box Head-Glitch",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": { "x": -1.2, "y": 0, "z": -6.2 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-7",
+     "name": "Deep Left Wide Swing",
+     "kind": "fixed",
+     "actorTemplateId": "actor-1",
+     "position": { "x": -4.4, "y": 0, "z": -9.8 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-8",
+     "name": "Deep Left Tight Jiggle",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": { "x": -2.2, "y": 0, "z": -9.2 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-9",
+     "name": "Elevated Right Peeker",
+     "kind": "fixed",
+     "actorTemplateId": "actor-3",
+     "position": { "x": 5.6, "y": 1.4, "z": -10.4 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-10",
+     "name": "Elevated Deep Right",
+     "kind": "fixed",
+     "actorTemplateId": "actor-3",
+     "position": { "x": 8.4, "y": 1.4, "z": -11.4 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-11",
+     "name": "Back Left Wide Swing",
+     "kind": "fixed",
+     "actorTemplateId": "actor-1",
+     "position": { "x": -5.5, "y": 0, "z": -15.6 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-12",
+     "name": "Back Right Swing",
+     "kind": "fixed",
+     "actorTemplateId": "actor-1",
+     "position": { "x": 3.5, "y": 0, "z": -15.8 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    }
+   ],
+   "actors": [
+    {
+     "id": "actor-1",
+     "name": "Wide Swinger",
+     "body": {
+      "shape": "humanoid",
+      "headSize": 1,
+      "bodyWidth": 0.44,
+      "bodyHeight": 0,
+      "look": "jett",
+      "weapon": "vandal"
+     },
+     "color": "#ff4655",
+     "behaviors": [
+      {
+       "kind": "strafe",
+       "speed": [4.6, 5.4],
+       "counterStrafe": true,
+       "dwell": [0.2, 0.4],
+       "travel": [2.0, 3.0]
+      },
+      {
+       "kind": "shooter",
+       "difficulty": "hard",
+       "reaction": [0.34, 0.46],
+       "cadence": "weapon",
+       "aimErrorDeg": 2.8,
+       "maxRangeM": 60,
+       "engage": "stop",
+       "resumeDelay": [0.4, 0.8]
+      },
+      {
+       "kind": "respawn",
+       "delay": [0.4, 0.9],
+       "mode": "never"
+      }
+     ]
+    },
+    {
+     "id": "actor-2",
+     "name": "Tight Jiggler",
+     "body": {
+      "shape": "humanoid",
+      "headSize": 1,
+      "bodyWidth": 0.44,
+      "bodyHeight": 0,
+      "look": "neon",
+      "weapon": "phantom"
+     },
+     "color": "#ff4655",
+     "behaviors": [
+      {
+       "kind": "strafe",
+       "speed": [3.5, 4.4],
+       "counterStrafe": true,
+       "dwell": [0.15, 0.35],
+       "travel": [0.6, 1.1]
+      },
+      {
+       "kind": "shooter",
+       "difficulty": "hard",
+       "reaction": [0.34, 0.46],
+       "cadence": "weapon",
+       "aimErrorDeg": 2.8,
+       "maxRangeM": 60,
+       "engage": "stop",
+       "resumeDelay": [0.4, 0.8]
+      },
+      {
+       "kind": "respawn",
+       "delay": [0.4, 0.9],
+       "mode": "never"
+      }
+     ]
+    },
+    {
+     "id": "actor-3",
+     "name": "Elevated Peeker",
+     "body": {
+      "shape": "humanoid",
+      "headSize": 1,
+      "bodyWidth": 0.44,
+      "bodyHeight": 0,
+      "look": "sova",
+      "weapon": "vandal"
+     },
+     "color": "#ff4655",
+     "behaviors": [
+      {
+       "kind": "strafe",
+       "speed": [3.2, 4.2],
+       "counterStrafe": true,
+       "dwell": [0.25, 0.5],
+       "travel": [0.8, 1.4]
+      },
+      {
+       "kind": "shooter",
+       "difficulty": "hard",
+       "reaction": [0.36, 0.48],
+       "cadence": "weapon",
+       "aimErrorDeg": 2.8,
+       "maxRangeM": 60,
+       "engage": "stop",
+       "resumeDelay": [0.4, 0.8]
+      },
+      {
+       "kind": "respawn",
+       "delay": [0.4, 0.9],
+       "mode": "never"
+      }
+     ]
+    }
+   ],
+   "rules": {
+    "duration": 60,
+    "scoring": "clicking",
+    "weapon": "vandal",
+    "playerMovable": true,
+    "fireMode": "hold",
+    "playerDeath": "endRound",
+    "spawnerPick": {
+     "pool": [
+      "spawner-1",
+      "spawner-2",
+      "spawner-3",
+      "spawner-4",
+      "spawner-5",
+      "spawner-6",
+      "spawner-7",
+      "spawner-8",
+      "spawner-9",
+      "spawner-10",
+      "spawner-11",
+      "spawner-12"
+     ],
+     "count": 7
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,515 @@
+{
+ "item": {
+  "name": "Ramps & Verticality — Stairs & Ledges",
+  "description": "Multi-level crosshair placement course with climbable stairs, a 1.8 m catwalk, double-stack crates, and a 2.2 m high Heaven. Each round randomly picks 8 of 14 armed bots across ground, mid-elevation, and high ledges.",
+  "shareCode": "c4055a1400000103",
+  "sceneKey": "set-c4055a1400000103",
+  "mapId": null,
+  "type": "basic",
+  "sort": 7,
+  "status": 1,
+  "featured": false,
+  "playCount": 0,
+  "createTime": "2026-12-07 18:24:00",
+  "updateTime": "2026-12-07 18:24:00"
+ },
+ "scene": {
+  "name": "Ramps & Verticality — Stairs & Ledges",
+  "description": "Multi-level crosshair placement course with climbable stairs, a 1.8 m catwalk, double-stack crates, and a 2.2 m high Heaven. Each round randomly picks 8 of 14 armed bots across ground, mid-elevation, and high ledges.",
+  "shareCode": "c4055a1400000103",
+  "sceneKey": "set-c4055a1400000103",
+  "authorNickname": "open-aim",
+  "authorUid": "local",
+  "blockCount": 16,
+  "createTime": "2026-12-07 18:24:00",
+  "updateTime": "2026-12-07 18:24:00",
+  "schemaVersion": 2,
+  "sceneHash": "c4055a1400000103",
+  "doc": {
+   "schemaVersion": 2,
+   "meta": {
+    "id": "set-c4055a1400000103",
+    "name": "Ramps & Verticality — Stairs & Ledges",
+    "seed": 40550103,
+    "createdAt": 0
+   },
+   "environment": {
+    "skyColor": "#a4bac4",
+    "fogNear": 30,
+    "fogFar": 90,
+    "ambientIntensity": 1.35,
+    "keyLightIntensity": 1.65,
+    "lightingVersion": 2,
+    "fogEnabled": false,
+    "studioArenaSize": 40
+   },
+   "blocks": [
+    {
+     "id": "ground",
+     "shape": "box",
+     "position": { "x": 0, "y": -0.2, "z": 0 },
+     "rotationY": 0,
+     "size": { "x": 24, "y": 0.4, "z": 40 },
+     "collidable": true,
+     "color": "#8f8d82",
+     "surface": "tile",
+     "surfaceStyle": "crates-floor",
+     "surfaceScale": 2.4,
+     "surfaceSeam": "#aba89b"
+    },
+    {
+     "id": "arena-left",
+     "shape": "box",
+     "position": { "x": -12.15, "y": 3.0, "z": 0 },
+     "rotationY": 0,
+     "size": { "x": 0.3, "y": 6, "z": 40.6 },
+     "collidable": true,
+     "color": "#4f5151",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.2,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "arena-right",
+     "shape": "box",
+     "position": { "x": 12.15, "y": 3.0, "z": 0 },
+     "rotationY": 0,
+     "size": { "x": 0.3, "y": 6, "z": 40.6 },
+     "collidable": true,
+     "color": "#4f5151",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.2,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "arena-back",
+     "shape": "box",
+     "position": { "x": 0, "y": 3.0, "z": -20.15 },
+     "rotationY": 0,
+     "size": { "x": 24, "y": 6, "z": 0.3 },
+     "collidable": true,
+     "color": "#4f5151",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.2,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "arena-front",
+     "shape": "box",
+     "position": { "x": 0, "y": 3.0, "z": 20.15 },
+     "rotationY": 0,
+     "size": { "x": 24, "y": 6, "z": 0.3 },
+     "collidable": true,
+     "color": "#4f5151",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.2,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "spawn-wall-left",
+     "shape": "box",
+     "position": { "x": -5.5, "y": 2.2, "z": 11.2 },
+     "rotationY": 0,
+     "size": { "x": 13.0, "y": 4.4, "z": 0.6 },
+     "collidable": true,
+     "color": "#5a5d5e",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.2,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "spawn-wall-right",
+     "shape": "box",
+     "position": { "x": 8.6, "y": 2.2, "z": 11.2 },
+     "rotationY": 0,
+     "size": { "x": 6.8, "y": 4.4, "z": 0.6 },
+     "collidable": true,
+     "color": "#5a5d5e",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.2,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "entry-screen",
+     "shape": "box",
+     "position": { "x": 2.6, "y": 2.0, "z": 6.2 },
+     "rotationY": 0,
+     "size": { "x": 3.4, "y": 4.0, "z": 1.2 },
+     "collidable": true,
+     "color": "#606364",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 2.6,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "left-stairs",
+     "shape": "stairs",
+     "position": { "x": -5.5, "y": 0.9, "z": 4.5 },
+     "rotationY": 3.141592653589793,
+     "size": { "x": 4.6, "y": 1.8, "z": 6.0 },
+     "steps": 9,
+     "collidable": true,
+     "color": "#7c7a70",
+     "surface": "tile",
+     "surfaceStyle": "crates-floor",
+     "surfaceScale": 2.0,
+     "surfaceSeam": "#aba89b"
+    },
+    {
+     "id": "left-catwalk",
+     "shape": "box",
+     "position": { "x": -6.0, "y": 0.9, "z": -4.0 },
+     "rotationY": 0,
+     "size": { "x": 5.6, "y": 1.8, "z": 11.0 },
+     "collidable": true,
+     "color": "#7c7a70",
+     "surface": "tile",
+     "surfaceStyle": "crates-floor",
+     "surfaceScale": 2.4,
+     "surfaceSeam": "#aba89b"
+    },
+    {
+     "id": "catwalk-cover",
+     "shape": "box",
+     "position": { "x": -4.2, "y": 2.45, "z": -2.5 },
+     "rotationY": 0,
+     "size": { "x": 1.8, "y": 1.3, "z": 1.4 },
+     "collidable": true,
+     "color": "#4f6b5a",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 2.0,
+     "surfaceSeam": "#9fb3a6"
+    },
+    {
+     "id": "mid-divider",
+     "shape": "box",
+     "position": { "x": 1.0, "y": 2.0, "z": -1.5 },
+     "rotationY": 0,
+     "size": { "x": 1.6, "y": 4.0, "z": 4.4 },
+     "collidable": true,
+     "color": "#606364",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 2.6,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "right-double-box",
+     "shape": "box",
+     "position": { "x": 7.5, "y": 1.0, "z": 1.0 },
+     "rotationY": 0,
+     "size": { "x": 2.8, "y": 2.0, "z": 2.8 },
+     "collidable": true,
+     "color": "#4f6b5a",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 2.0,
+     "surfaceSeam": "#9fb3a6"
+    },
+    {
+     "id": "right-mid-crate",
+     "shape": "box",
+     "position": { "x": 6.2, "y": 0.65, "z": -6.5 },
+     "rotationY": 0,
+     "size": { "x": 2.4, "y": 1.3, "z": 1.8 },
+     "collidable": true,
+     "color": "#4f6b5a",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 2.0,
+     "surfaceSeam": "#9fb3a6"
+    },
+    {
+     "id": "back-heaven",
+     "shape": "box",
+     "position": { "x": 2.5, "y": 1.1, "z": -15.0 },
+     "rotationY": 0,
+     "size": { "x": 13.0, "y": 2.2, "z": 5.0 },
+     "collidable": true,
+     "color": "#7c7a70",
+     "surface": "tile",
+     "surfaceStyle": "crates-floor",
+     "surfaceScale": 2.4,
+     "surfaceSeam": "#aba89b"
+    },
+    {
+     "id": "back-heaven-parapet",
+     "shape": "box",
+     "position": { "x": 2.5, "y": 2.65, "z": -12.65 },
+     "rotationY": 0,
+     "size": { "x": 4.4, "y": 0.9, "z": 0.3 },
+     "collidable": true,
+     "color": "#4f6b5a",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 2.0,
+     "surfaceSeam": "#9fb3a6"
+    }
+   ],
+   "playerSpawn": {
+    "position": { "x": -8.5, "y": 0, "z": 14.5 },
+    "yaw": -1.2
+   },
+   "spawners": [
+    {
+     "id": "spawner-1",
+     "name": "Entry Right Close",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": { "x": 8.6, "y": 0, "z": 7.4 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-2",
+     "name": "Stair Top Holder",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": { "x": -6.2, "y": 1.8, "z": 0.2 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-3",
+     "name": "Catwalk Head-Glitch",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": { "x": -4.6, "y": 1.8, "z": -4.6 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-4",
+     "name": "Catwalk Deep Peeker",
+     "kind": "fixed",
+     "actorTemplateId": "actor-1",
+     "position": { "x": -6.2, "y": 1.8, "z": -8.2 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-5",
+     "name": "Double-Stack Perch",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": { "x": 7.5, "y": 2.0, "z": 1.0 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-6",
+     "name": "Right Lane Ground Peeker",
+     "kind": "fixed",
+     "actorTemplateId": "actor-1",
+     "position": { "x": 4.2, "y": 0, "z": -1.0 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-7",
+     "name": "Right Mid Head-Glitch",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": { "x": 6.2, "y": 0, "z": -8.4 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-8",
+     "name": "Center Low Lane",
+     "kind": "fixed",
+     "actorTemplateId": "actor-1",
+     "position": { "x": -0.6, "y": 0, "z": -7.5 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-9",
+     "name": "Back Heaven Left",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": { "x": -2.4, "y": 2.2, "z": -14.0 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-10",
+     "name": "Back Heaven Parapet",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": { "x": 2.5, "y": 2.2, "z": -14.2 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-11",
+     "name": "Back Heaven Right Peeker",
+     "kind": "fixed",
+     "actorTemplateId": "actor-1",
+     "position": { "x": 7.0, "y": 2.2, "z": -15.5 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-12",
+     "name": "Back Left Ground Pocket",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": { "x": -8.2, "y": 0, "z": -15.8 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-13",
+     "name": "Under-Heaven Left",
+     "kind": "fixed",
+     "actorTemplateId": "actor-1",
+     "position": { "x": -4.6, "y": 0, "z": -11.2 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-14",
+     "name": "Far Right Ground",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": { "x": 10.2, "y": 0, "z": -11.5 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    }
+   ],
+   "actors": [
+    {
+     "id": "actor-1",
+     "name": "Vertical Peeker",
+     "body": {
+      "shape": "humanoid",
+      "headSize": 1,
+      "bodyWidth": 0.44,
+      "bodyHeight": 0,
+      "look": "jett",
+      "weapon": "vandal"
+     },
+     "color": "#ff4655",
+     "behaviors": [
+      {
+       "kind": "strafe",
+       "speed": [3.2, 4.4],
+       "counterStrafe": true,
+       "dwell": [0.25, 0.55],
+       "travel": [0.8, 1.4]
+      },
+      {
+       "kind": "shooter",
+       "difficulty": "hard",
+       "reaction": [0.35, 0.48],
+       "cadence": "weapon",
+       "aimErrorDeg": 2.8,
+       "maxRangeM": 60,
+       "engage": "stop",
+       "resumeDelay": [0.4, 0.8]
+      },
+      {
+       "kind": "respawn",
+       "delay": [0.4, 0.9],
+       "mode": "never"
+      }
+     ]
+    },
+    {
+     "id": "actor-2",
+     "name": "Ledge Holder",
+     "body": {
+      "shape": "humanoid",
+      "headSize": 1,
+      "bodyWidth": 0.44,
+      "bodyHeight": 0,
+      "look": "sova",
+      "weapon": "phantom"
+     },
+     "color": "#ff4655",
+     "behaviors": [
+      {
+       "kind": "shooter",
+       "difficulty": "hard",
+       "reaction": [0.36, 0.48],
+       "cadence": "weapon",
+       "aimErrorDeg": 2.8,
+       "maxRangeM": 60,
+       "engage": "stop",
+       "resumeDelay": [0.4, 0.8]
+      },
+      {
+       "kind": "respawn",
+       "delay": [0.4, 0.9],
+       "mode": "never"
+      }
+     ]
+    }
+   ],
+   "rules": {
+    "duration": 60,
+    "scoring": "clicking",
+    "weapon": "vandal",
+    "playerMovable": true,
+    "fireMode": "hold",
+    "playerDeath": "endRound",
+    "spawnerPick": {
+     "pool": [
+      "spawner-1",
+      "spawner-2",
+      "spawner-3",
+      "spawner-4",
+      "spawner-5",
+      "spawner-6",
+      "spawner-7",
+      "spawner-8",
+      "spawner-9",
+      "spawner-10",
+      "spawner-11",
+      "spawner-12",
+      "spawner-13",
+      "spawner-14"
+     ],
+     "count": 8
+    }
+   }
+  }
+ }
+}

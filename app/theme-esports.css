@@ -561,6 +561,15 @@ body.al-training-active .aim-frame-meter { display:block; }
   display: block;
   pointer-events: none;
 }
+/* Crosshair placement meter (crosshair-helper.js): sits cleanly under Shooting error when both are on. */
+.es-ch-meter {
+  position: fixed;
+  right: 16px;
+  top: 120px;
+  z-index: 2147483000;
+  display: block;
+  pointer-events: none;
+}
 /* its row in Settings > Video > Stats */
 .es-shotgraph-setting { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .es-shotgraph-seg { display: flex; flex: none; }

@@ -39,9 +39,10 @@
     let review = null;
     try { review = sessionStorage.getItem("review-play"); sessionStorage.removeItem("review-play"); } catch {}
     if (review && !/^[a-f0-9]{16}$/i.test(review)) review = null;
-    const code = record || params.get("studio-play") || review;
+    const matchDuel = params.get("match-duel");
+    const code = record || matchDuel || params.get("studio-play") || review;
     if (!code) return;
-    creatorLaunch = !review || !!record || !!params.get("studio-play");
+    creatorLaunch = (!review && !matchDuel) || !!record || !!params.get("studio-play");
     enteredSession = false;
     recordingCode = record;
     delete globalThis.__aimStudioTake;

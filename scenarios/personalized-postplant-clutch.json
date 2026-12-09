@@ -1,0 +1,488 @@
+{
+ "item": {
+  "name": "Post-Plant Clutch — 360 Site Hold",
+  "description": "You hold center site from a safe cubby while randomized retakers peek from all four lanes (North Heaven, South, East, and West). Isolate 1v1s around site cover and clear 8 of 14 spots each round.",
+  "shareCode": "c4055a1400000108",
+  "sceneKey": "set-c4055a1400000108",
+  "mapId": null,
+  "type": "basic",
+  "sort": 12,
+  "status": 1,
+  "featured": false,
+  "playCount": 0,
+  "createTime": "2026-12-07 18:44:00",
+  "updateTime": "2026-12-07 18:44:00"
+ },
+ "scene": {
+  "name": "Post-Plant Clutch — 360 Site Hold",
+  "description": "You hold center site from a safe cubby while randomized retakers peek from all four lanes (North Heaven, South, East, and West). Isolate 1v1s around site cover and clear 8 of 14 spots each round.",
+  "shareCode": "c4055a1400000108",
+  "sceneKey": "set-c4055a1400000108",
+  "authorNickname": "open-aim",
+  "authorUid": "local",
+  "blockCount": 14,
+  "createTime": "2026-12-07 18:44:00",
+  "updateTime": "2026-12-07 18:44:00",
+  "schemaVersion": 2,
+  "sceneHash": "c4055a1400000108",
+  "doc": {
+   "schemaVersion": 2,
+   "meta": {
+    "id": "set-c4055a1400000108",
+    "name": "Post-Plant Clutch — 360 Site Hold",
+    "seed": 40550108,
+    "createdAt": 0
+   },
+   "environment": {
+    "skyColor": "#a4bac4",
+    "fogNear": 35,
+    "fogFar": 90,
+    "ambientIntensity": 1.35,
+    "keyLightIntensity": 1.65,
+    "lightingVersion": 2,
+    "fogEnabled": false,
+    "studioArenaSize": 32
+   },
+   "blocks": [
+    {
+     "id": "ground",
+     "shape": "box",
+     "position": { "x": 0, "y": -0.2, "z": 0 },
+     "rotationY": 0,
+     "size": { "x": 32, "y": 0.4, "z": 32 },
+     "collidable": true,
+     "color": "#8f8d82",
+     "surface": "tile",
+     "surfaceStyle": "crates-floor",
+     "surfaceScale": 2.4,
+     "surfaceSeam": "#aba89b"
+    },
+    {
+     "id": "arena-left",
+     "shape": "box",
+     "position": { "x": -16.15, "y": 2.5, "z": 0 },
+     "rotationY": 0,
+     "size": { "x": 0.3, "y": 5, "z": 32.6 },
+     "collidable": true,
+     "color": "#4f5151",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.2,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "arena-right",
+     "shape": "box",
+     "position": { "x": 16.15, "y": 2.5, "z": 0 },
+     "rotationY": 0,
+     "size": { "x": 0.3, "y": 5, "z": 32.6 },
+     "collidable": true,
+     "color": "#4f5151",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.2,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "arena-back",
+     "shape": "box",
+     "position": { "x": 0, "y": 2.5, "z": -16.15 },
+     "rotationY": 0,
+     "size": { "x": 32, "y": 5, "z": 0.3 },
+     "collidable": true,
+     "color": "#4f5151",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.2,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "arena-front",
+     "shape": "box",
+     "position": { "x": 0, "y": 2.5, "z": 16.15 },
+     "rotationY": 0,
+     "size": { "x": 32, "y": 5, "z": 0.3 },
+     "collidable": true,
+     "color": "#4f5151",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.2,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "site-north",
+     "shape": "box",
+     "position": { "x": 0, "y": 1.9, "z": -2.6 },
+     "rotationY": 0,
+     "size": { "x": 5.8, "y": 3.8, "z": 0.6 },
+     "collidable": true,
+     "color": "#5a5d5e",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 2.6,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "site-south",
+     "shape": "box",
+     "position": { "x": 0, "y": 1.9, "z": 2.6 },
+     "rotationY": 0,
+     "size": { "x": 5.8, "y": 3.8, "z": 0.6 },
+     "collidable": true,
+     "color": "#5a5d5e",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 2.6,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "site-west",
+     "shape": "box",
+     "position": { "x": -2.6, "y": 1.9, "z": 0 },
+     "rotationY": 0,
+     "size": { "x": 0.6, "y": 3.8, "z": 5.8 },
+     "collidable": true,
+     "color": "#5a5d5e",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 2.6,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "site-east-baffle",
+     "shape": "box",
+     "position": { "x": 4.4, "y": 1.9, "z": 0 },
+     "rotationY": 0,
+     "size": { "x": 0.6, "y": 3.8, "z": 6.8 },
+     "collidable": true,
+     "color": "#606364",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 2.6,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "north-heaven",
+     "shape": "box",
+     "position": { "x": 0, "y": 0.85, "z": -13.0 },
+     "rotationY": 0,
+     "size": { "x": 12.0, "y": 1.7, "z": 4.4 },
+     "collidable": true,
+     "color": "#7c7a70",
+     "surface": "tile",
+     "surfaceStyle": "crates-floor",
+     "surfaceScale": 2.4,
+     "surfaceSeam": "#aba89b"
+    },
+    {
+     "id": "outer-nw-pillar",
+     "shape": "box",
+     "position": { "x": -9.0, "y": 1.9, "z": -7.5 },
+     "rotationY": 0,
+     "size": { "x": 2.2, "y": 3.8, "z": 2.2 },
+     "collidable": true,
+     "color": "#606364",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 2.6,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "outer-ne-pillar",
+     "shape": "box",
+     "position": { "x": 9.5, "y": 1.9, "z": -7.5 },
+     "rotationY": 0,
+     "size": { "x": 2.2, "y": 3.8, "z": 2.2 },
+     "collidable": true,
+     "color": "#606364",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 2.6,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "outer-sw-crate",
+     "shape": "box",
+     "position": { "x": -8.5, "y": 0.65, "z": 8.0 },
+     "rotationY": 0,
+     "size": { "x": 2.4, "y": 1.3, "z": 2.0 },
+     "collidable": true,
+     "color": "#4f6b5a",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 2.0,
+     "surfaceSeam": "#9fb3a6"
+    },
+    {
+     "id": "outer-se-pillar",
+     "shape": "box",
+     "position": { "x": 9.0, "y": 1.9, "z": 8.0 },
+     "rotationY": 0,
+     "size": { "x": 2.2, "y": 3.8, "z": 2.2 },
+     "collidable": true,
+     "color": "#606364",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 2.6,
+     "surfaceSeam": "#b8b8ad"
+    }
+   ],
+   "playerSpawn": {
+    "position": { "x": 0, "y": 0, "z": 0 },
+    "yaw": -1.5707963267948966
+   },
+   "spawners": [
+    {
+     "id": "spawner-1",
+     "name": "North Heaven Left",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": { "x": -3.8, "y": 1.7, "z": -12.4 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-2",
+     "name": "North Heaven Right",
+     "kind": "fixed",
+     "actorTemplateId": "actor-1",
+     "position": { "x": 3.6, "y": 1.7, "z": -12.6 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-3",
+     "name": "North Ground Left",
+     "kind": "fixed",
+     "actorTemplateId": "actor-1",
+     "position": { "x": -6.0, "y": 0, "z": -9.2 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-4",
+     "name": "North Ground Right",
+     "kind": "fixed",
+     "actorTemplateId": "actor-1",
+     "position": { "x": 6.2, "y": 0, "z": -9.0 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-5",
+     "name": "East Lane North",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": { "x": 12.2, "y": 0, "z": -4.2 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-6",
+     "name": "East Lane Center",
+     "kind": "fixed",
+     "actorTemplateId": "actor-1",
+     "position": { "x": 11.8, "y": 0, "z": 1.2 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-7",
+     "name": "East Lane South",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": { "x": 12.4, "y": 0, "z": 5.5 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-8",
+     "name": "South Lane Right",
+     "kind": "fixed",
+     "actorTemplateId": "actor-1",
+     "position": { "x": 5.2, "y": 0, "z": 11.8 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-9",
+     "name": "South Lane Center",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": { "x": -0.8, "y": 0, "z": 12.4 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-10",
+     "name": "South Lane Left",
+     "kind": "fixed",
+     "actorTemplateId": "actor-1",
+     "position": { "x": -6.2, "y": 0, "z": 11.8 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-11",
+     "name": "West Lane South",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": { "x": -12.0, "y": 0, "z": 5.5 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-12",
+     "name": "West Lane Center",
+     "kind": "fixed",
+     "actorTemplateId": "actor-1",
+     "position": { "x": -11.6, "y": 0, "z": 0.2 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-13",
+     "name": "West Lane North",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": { "x": -12.2, "y": 0, "z": -5.0 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-14",
+     "name": "SW Head-Glitch",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": { "x": -9.8, "y": 0, "z": 9.8 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    }
+   ],
+   "actors": [
+    {
+     "id": "actor-1",
+     "name": "Site Retaker",
+     "body": {
+      "shape": "humanoid",
+      "headSize": 1,
+      "bodyWidth": 0.44,
+      "bodyHeight": 0,
+      "look": "reyna",
+      "weapon": "vandal"
+     },
+     "color": "#ff4655",
+     "behaviors": [
+      {
+       "kind": "strafe",
+       "speed": [3.5, 4.5],
+       "counterStrafe": true,
+       "dwell": [0.22, 0.48],
+       "travel": [1.0, 1.8]
+      },
+      {
+       "kind": "shooter",
+       "difficulty": "hard",
+       "reaction": [0.36, 0.48],
+       "cadence": "weapon",
+       "aimErrorDeg": 2.8,
+       "maxRangeM": 60,
+       "engage": "stop",
+       "resumeDelay": [0.4, 0.8]
+      },
+      {
+       "kind": "respawn",
+       "delay": [0.4, 0.9],
+       "mode": "never"
+      }
+     ]
+    },
+    {
+     "id": "actor-2",
+     "name": "Lane Holder",
+     "body": {
+      "shape": "humanoid",
+      "headSize": 1,
+      "bodyWidth": 0.44,
+      "bodyHeight": 0,
+      "look": "sova",
+      "weapon": "phantom"
+     },
+     "color": "#ff4655",
+     "behaviors": [
+      {
+       "kind": "shooter",
+       "difficulty": "hard",
+       "reaction": [0.38, 0.50],
+       "cadence": "weapon",
+       "aimErrorDeg": 2.8,
+       "maxRangeM": 60,
+       "engage": "stop",
+       "resumeDelay": [0.4, 0.8]
+      },
+      {
+       "kind": "respawn",
+       "delay": [0.4, 0.9],
+       "mode": "never"
+      }
+     ]
+    }
+   ],
+   "rules": {
+    "duration": 60,
+    "scoring": "clicking",
+    "weapon": "phantom",
+    "playerMovable": true,
+    "fireMode": "hold",
+    "playerDeath": "endRound",
+    "spawnerPick": {
+     "pool": [
+      "spawner-1",
+      "spawner-2",
+      "spawner-3",
+      "spawner-4",
+      "spawner-5",
+      "spawner-6",
+      "spawner-7",
+      "spawner-8",
+      "spawner-9",
+      "spawner-10",
+      "spawner-11",
+      "spawner-12",
+      "spawner-13",
+      "spawner-14"
+     ],
+     "count": 8
+    }
+   }
+  }
+ }
+}

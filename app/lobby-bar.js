@@ -284,6 +284,20 @@
       toolsMenu.appendChild(button);
     }
 
+    // Match Duels Overlay (match-duels-overlay.js): paste a Tracker.gg match link, pick any player & fight.
+    {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "es-bar-btn";
+      button.title = "Load a VALORANT match (Tracker.gg URL or Match ID) and replay any player's duels (F8)";
+      button.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="3" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="3" y1="12" x2="7" y2="12"/><line x1="17" y1="12" x2="21" y2="12"/></svg>';
+      const labelSpan = document.createElement("span");
+      labelSpan.textContent = "Match Duels";
+      button.appendChild(labelSpan);
+      button.addEventListener("click", () => window.__aimOpenMatchDuels?.());
+      bar.insertBefore(button, tools);
+    }
+
     // Check for updates (release-updates-ui.js), in the installed and portable apps.
     if (window.__aimDesktop?.updates) {
       const button = document.createElement("button");

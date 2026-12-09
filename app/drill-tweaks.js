@@ -47,7 +47,7 @@ const AIR_SPEED = { slow: [7, 9], normal: [9, 12], fast: [11, 14] };
 // where extra AIR TRACKING bots start (the first one starts at 3, -7); all inside the Foundry's 9.5 m box (foundry-v2, 28 m), off pads / columns / ramps
 const AIR_SPOTS = [[-7, -3], [-3, 7], [7, 3], [-3, -9]];
 
-const headsAllowed = (scene, doc) => /^(aimrush|fastreflex)/.test((doc.environment && doc.environment.map) || "") || /^Aim (Rush|Reflex)\b/i.test(scene.name || "");
+const headsAllowed = (scene, doc) => /^(aimrush|fastreflex)/.test((doc.environment && doc.environment.map) || "") || /^Aim (Rush|Reflex)\b/i.test(scene.name || "") || scene.shareCode === "a17a0080000001c2" || scene.shareCode === "a17a0090000001c3" || scene.shareCode === "a17a00a0000001c4";
 
 // where the bot stands: its spawner (doc.spawners, actorTemplateId = the actor); the lane / circle is round that spot
 const spawnerOf = (doc, a) => (doc.spawners || []).find((s) => s && s.actorTemplateId === a.id && s.position);

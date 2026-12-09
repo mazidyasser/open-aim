@@ -87,7 +87,7 @@ body:has(.al-wkload,.tl-wait) .es-startup.su-launch{display:none}
   // drill-launch-screen-v1: the lobby page loaded only to start a drill (Play / Record in the Creator, a review play,
   // a ?pw= drill link). The drill's own loading screen (.al-wkload) follows, so this screen hands over to it as soon
   // as it is up, instead of waiting for the lobby and then showing a second loading screen.
-  const fromCreatorPlay = onLobby && /(^|[#&])studio-(play|record)=/.test(location.hash);
+  const fromCreatorPlay = onLobby && /(^|[#&])(studio-(play|record)|match-duel)=/.test(location.hash);
   let launching = fromCreatorPlay || (onLobby && /[?&]pw=/.test(location.search));
   try { if (onLobby && sessionStorage.getItem("review-play")) launching = true; } catch {}
 

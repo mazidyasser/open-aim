@@ -64,7 +64,7 @@
   const AGENT = { ascent: "astra", bonsai: "jett", triad: "sage", plummet: "sova", jam: "viper", infinity: "omen", rook: "chamber", duality: "raze",
     juliett: "neon", pitt: "harbor", port: "killjoy", canyon: "breach" };
   // Agent duel drills by share code (names change and are translated; COUNTER RAZE ULT was RAZE INTERCEPT until 30 Nov).
-  const DUELS = new Set(["a17a0060000001c0", "a17a0070000001c1", "b07c4a1e8d2f0612" /* bot-tracking-v1: BOT TRACKING */, "b07c4a1e8d2f0613" /* bot-orbit-v1: BOT TRACKING 360 */, "b07c4a1e8d2f0614" /* air-tracking-v1: AIR TRACKING */]) /* the two "records your runs / duels" drills were removed 30 Nov */;
+  const DUELS = new Set(["a17a0060000001c0", "a17a0070000001c1", "a17a0080000001c2" /* bot-neonslide-v1: NEON SLIDE */, "a17a0090000001c3" /* movement-drill-v1: MOVEMENT DRILL */, "a17a00a0000001c4" /* peeking-drill-v1: PEEKING DRILL */, "b07c4a1e8d2f0612" /* bot-tracking-v1: BOT TRACKING */, "b07c4a1e8d2f0613" /* bot-orbit-v1: BOT TRACKING 360 */, "b07c4a1e8d2f0614" /* air-tracking-v1: AIR TRACKING */]) /* the two "records your runs / duels" drills were removed 30 Nov */;
   const ART = { duel: "duel", aimrush1: "aimrush", fastreflex: "fastaim" }; // own lobby picture, no agent on top (duel-art-v1, minimal-covers-v1)
   const SORTS = [["rec", "Recommended"], ["pop", "Most popular"], ["az", "A to Z"]];
   const ONLY = [["fav", "Favorites"], ["new", "Not played"]];
@@ -75,6 +75,11 @@
   // workshop-download-v1 (3 Dec 2026): Community Workshop drills downloaded on this computer go with your own Creator drills
   // in "My scenarios" (my-scenarios-v1, 3 Dec, user: was "My drills"; a separate "Downloaded" map was dropped).
   const MINE = "My scenarios";
+  const PERSONALIZED = "PERSONALIZED";
+  const PERSONALIZED_CODES = new Set([
+    "c4055a1400000101", "c4055a1400000102", "c4055a1400000103", "c4055a1400000104",
+    "c4055a1400000105", "c4055a1400000106", "c4055a1400000107", "c4055a1400000108",
+  ]);
   let DL = new Set();
   const loadDL = () => window.__aimDesktop?.workshop?.downloads?.().then((list) => { DL = new Set(list || []); signature = ""; }).catch(() => {});
   loadDL();
@@ -112,7 +117,7 @@
       const v = back ? old : {
         code, full, src, mapId,
         pos: img ? img.style.objectPosition : "",
-        map: DL.has(code) ? MINE : /^aimrush/.test(mapId) || /^Aim Rush\b/i.test(full) ? "Aim Rush" : mapId === "fastreflex" ? "Aim Reflex" : DUELS.has(code) || /^(ISO|RAZE)\b/.test(full) ? "Agent duels" : mapId === "range" ? MINE : text(card.querySelector(".al-wk-card-map")), // my-drills-cover-v1: no map = made in the Creator on the empty arena
+        map: PERSONALIZED_CODES.has(code) ? PERSONALIZED : DL.has(code) ? MINE : /^aimrush/.test(mapId) || /^Aim Rush\b/i.test(full) ? "Aim Rush" : mapId === "fastreflex" ? "Aim Reflex" : DUELS.has(code) || /^(ISO|RAZE|NEON)\b/.test(full) ? "Agent duels" : mapId === "range" ? MINE : text(card.querySelector(".al-wk-card-map")), // my-drills-cover-v1: no map = made in the Creator on the empty arena
         type: text(card.querySelector(".al-wk-type")),
         level: Number(card.dataset.mapDifficulty) || 0, // 1 = Easy, 3 = Hard
         diff: text(card.querySelector(".al-wk-diff span")) || text(card.querySelector(".aim-vt-card-difficulty span")),
@@ -139,7 +144,7 @@
         // The type is on its own line already; translated names end in it too ("..., 프리에임").
         const cut = v.type && g.name.endsWith(v.type) ? g.name.slice(0, -v.type.length).replace(/\s*[,、，·]\s*$/, "") : g.name;
         if (cut && cut !== g.name && !/\s$/.test(cut)) g.name = cut;
-        if (/^(ISO|RAZE)\b/.test(base)) g.name = base.replace(" — ", ": ");
+        if (/^(ISO|RAZE|NEON)\b/.test(base)) g.name = base.replace(" — ", ": ");
         map.set(key, g);
         out.push(g);
       }
@@ -208,15 +213,16 @@
   }
 
   // ---- Maps ----
-  const ORDER = ["ascent", "bonsai", "triad", "plummet", "jam", "infinity", "rook", "duality", "juliett", "pitt", "port", "canyon", "aimrush1", "fastreflex", "duel", "range"];
+  const ORDER = ["ascent", "bonsai", "triad", "plummet", "jam", "infinity", "rook", "duality", "juliett", "pitt", "port", "canyon", "aimrush1", "fastreflex", "duel", "personalized", "range"];
   const DRAWN = {
     playlists: '<path d="M4 6h12M4 11h12M4 16h7M16 14v7l5-3.5z"/>', // playlist-v1
     all: '<path d="M12 3l9 9-9 9-9-9z"/>', aimrush1: '<path d="M3 10h8v10H3zM13 4h8v16h-8z"/>', fastreflex: '<path d="M13 2 5 14h6l-1 8 9-12h-6z"/>',
     duel: '<path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M14.5 6.5 18 3h3v3l-3.5 3.5M5 14l4 4M7 17l-3 3M3 19l2 2"/>',
+    personalized: '<circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
     range: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>', create: '<path d="M12 4v16M4 12h16"/>',
   };
-  const mapKey = (v) => (v.map === MINE ? "range" : v.map === "Aim Rush" ? "aimrush1" : v.map === "Agent duels" ? "duel" : v.mapId);
-  const mapArt = (id) => (id === "all" ? "" : id === "playlists" ? "/local/loading/maps/playlists.cover.svg" : ART[id] ? `/local/loading/maps/${ART[id]}.cover.webp` : id === "range" ? "/local/loading/maps/mydrills.cover.webp" : `/aim-maps/${id}.cover.webp`);
+  const mapKey = (v) => (v.map === PERSONALIZED ? "personalized" : v.map === MINE ? "range" : v.map === "Aim Rush" ? "aimrush1" : v.map === "Agent duels" ? "duel" : v.mapId);
+  const mapArt = (id) => (id === "all" ? "" : id === "playlists" ? "/local/loading/maps/playlists.cover.svg" : ART[id] ? `/local/loading/maps/${ART[id]}.cover.webp` : id === "range" || id === "personalized" ? "/local/loading/maps/mydrills.cover.webp" : `/aim-maps/${id}.cover.webp`);
   // Small copies for the strips, made one by one in the background after the lobby is up: 17 full pictures and minimaps
   // decoding together made the first opening hitch (150 ms). Until one is ready the full picture is used.
   const small = new Map(); // src -> blob URL
@@ -567,7 +573,7 @@
       row.title = `Drill default: ${sayLen(p.seconds)}`;
       out.push(row);
     }
-    if (/^Aim (Rush|Reflex)$/.test(g.v.map)) { // headshots-only-scope-v1: Aim Rush and Aim Reflex only
+    if (/^Aim (Rush|Reflex)$/.test(g.v.map) || g.code === "a17a0080000001c2" || g.code === "a17a0090000001c3" || g.code === "a17a00a0000001c4") { // headshots-only-scope-v1: Aim Rush, Aim Reflex, NEON SLIDE, MOVEMENT DRILL and PEEKING DRILL
       const sw = btn("es-ml-flag", undefined, "heads");
       sw.setAttribute("role", "switch"); sw.setAttribute("aria-checked", String(!!t.heads)); sw.setAttribute("aria-label", "Headshots only");
       sw.title = "Only headshots hurt the bots. Body and leg hits do nothing.";
@@ -729,7 +735,7 @@
     who.append(title);
     // description-v1 (3 Dec 2026): My scenarios (downloaded workshop drills, Creator drills) show their creator's description
     // under the name, one line; the whole text on hover.
-    if (g.v.map === MINE && desc(g.v)) { const d = el("p", "es-ml-desc", desc(g.v)); d.title = desc(g.v); who.append(d); }
+    if ((g.v.map === MINE || g.v.map === PERSONALIZED) && desc(g.v)) { const d = el("p", "es-ml-desc", desc(g.v)); d.title = desc(g.v); who.append(d); }
     who.append(el("div", "es-ml-facts"));
     foot.replaceChildren(who, controls(g));
     paintPlan();

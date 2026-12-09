@@ -1,0 +1,852 @@
+{
+ "item": {
+  "name": "Crosshair Placement — Hard Peekers",
+  "description": "Randomized hard version of the Angles & Elevation course: each round picks 9 random armed bots from 16 possible angles (jiggle-peekers, tight corners, head-glitches, and Heaven). Pick the Enemy Rank on the card and pair with Crosshair position helper.",
+  "shareCode": "c4055a1400000102",
+  "sceneKey": "set-c4055a1400000102",
+  "mapId": null,
+  "type": "basic",
+  "sort": 6,
+  "status": 1,
+  "featured": false,
+  "playCount": 0,
+  "createTime": "2026-12-07 17:55:00",
+  "updateTime": "2026-12-07 17:55:00"
+ },
+ "scene": {
+  "name": "Crosshair Placement — Hard Peekers",
+  "description": "Randomized hard version of the Angles & Elevation course: each round picks 9 random armed bots from 16 possible angles (jiggle-peekers, tight corners, head-glitches, and Heaven). Pick the Enemy Rank on the card and pair with Crosshair position helper.",
+  "shareCode": "c4055a1400000102",
+  "sceneKey": "set-c4055a1400000102",
+  "authorNickname": "open-aim",
+  "authorUid": "local",
+  "blockCount": 15,
+  "createTime": "2026-12-07 17:55:00",
+  "updateTime": "2026-12-07 17:55:00",
+  "schemaVersion": 2,
+  "sceneHash": "c4055a1400000102",
+  "doc": {
+   "schemaVersion": 2,
+   "meta": {
+    "id": "set-c4055a1400000102",
+    "name": "Crosshair Placement — Hard Peekers",
+    "seed": 40550102,
+    "createdAt": 0
+   },
+   "environment": {
+    "skyColor": "#a4bac4",
+    "fogNear": 30,
+    "fogFar": 90,
+    "ambientIntensity": 1.35,
+    "keyLightIntensity": 1.65,
+    "lightingVersion": 2,
+    "fogEnabled": false,
+    "studioArenaSize": 40
+   },
+   "blocks": [
+    {
+     "id": "ground",
+     "shape": "box",
+     "position": {
+      "x": 0,
+      "y": -0.2,
+      "z": 0
+     },
+     "rotationY": 0,
+     "size": {
+      "x": 24,
+      "y": 0.4,
+      "z": 40
+     },
+     "collidable": true,
+     "color": "#8f8d82",
+     "surface": "tile",
+     "surfaceStyle": "crates-floor",
+     "surfaceScale": 2.4,
+     "surfaceSeam": "#aba89b"
+    },
+    {
+     "id": "arena-left",
+     "shape": "box",
+     "position": {
+      "x": -12.15,
+      "y": 2.5,
+      "z": 0
+     },
+     "rotationY": 0,
+     "size": {
+      "x": 0.3,
+      "y": 5,
+      "z": 40.6
+     },
+     "collidable": true,
+     "color": "#4f5151",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.2,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "arena-right",
+     "shape": "box",
+     "position": {
+      "x": 12.15,
+      "y": 2.5,
+      "z": 0
+     },
+     "rotationY": 0,
+     "size": {
+      "x": 0.3,
+      "y": 5,
+      "z": 40.6
+     },
+     "collidable": true,
+     "color": "#4f5151",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.2,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "arena-back",
+     "shape": "box",
+     "position": {
+      "x": 0,
+      "y": 2.5,
+      "z": -20.15
+     },
+     "rotationY": 0,
+     "size": {
+      "x": 24,
+      "y": 5,
+      "z": 0.3
+     },
+     "collidable": true,
+     "color": "#4f5151",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.2,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "arena-front",
+     "shape": "box",
+     "position": {
+      "x": 0,
+      "y": 2.5,
+      "z": 20.15
+     },
+     "rotationY": 0,
+     "size": {
+      "x": 24,
+      "y": 5,
+      "z": 0.3
+     },
+     "collidable": true,
+     "color": "#4f5151",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.2,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "choke-left",
+     "shape": "box",
+     "position": {
+      "x": -6.9,
+      "y": 2,
+      "z": 10
+     },
+     "rotationY": 0,
+     "size": {
+      "x": 10.2,
+      "y": 4,
+      "z": 0.6
+     },
+     "collidable": true,
+     "color": "#5a5d5e",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.2,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "choke-right",
+     "shape": "box",
+     "position": {
+      "x": 7.1,
+      "y": 2,
+      "z": 10
+     },
+     "rotationY": 0,
+     "size": {
+      "x": 9.8,
+      "y": 4,
+      "z": 0.6
+     },
+     "collidable": true,
+     "color": "#5a5d5e",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.2,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "entry-baffle",
+     "shape": "box",
+     "position": {
+      "x": 1.6,
+      "y": 1.9,
+      "z": 4.4
+     },
+     "rotationY": 0,
+     "size": {
+      "x": 2.6,
+      "y": 3.8,
+      "z": 1.4
+     },
+     "collidable": true,
+     "color": "#606364",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 2.6,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "mid-headglitch",
+     "shape": "box",
+     "position": {
+      "x": 0,
+      "y": 0.65,
+      "z": 1.5
+     },
+     "rotationY": 0,
+     "size": {
+      "x": 2.4,
+      "y": 1.3,
+      "z": 1.8
+     },
+     "collidable": true,
+     "color": "#4f6b5a",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 2,
+     "surfaceSeam": "#9fb3a6"
+    },
+    {
+     "id": "mid-pillar-left",
+     "shape": "box",
+     "position": {
+      "x": -6.5,
+      "y": 1.8,
+      "z": -1.5
+     },
+     "rotationY": 0,
+     "size": {
+      "x": 2.2,
+      "y": 3.6,
+      "z": 2.2
+     },
+     "collidable": true,
+     "color": "#606364",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 2.6,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "mid-pillar-right",
+     "shape": "box",
+     "position": {
+      "x": 6.5,
+      "y": 1.8,
+      "z": -2.5
+     },
+     "rotationY": 0,
+     "size": {
+      "x": 2.2,
+      "y": 3.6,
+      "z": 2.2
+     },
+     "collidable": true,
+     "color": "#606364",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 2.6,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "heaven-platform",
+     "shape": "box",
+     "position": {
+      "x": 6.5,
+      "y": 0.8,
+      "z": -11.5
+     },
+     "rotationY": 0,
+     "size": {
+      "x": 10.5,
+      "y": 1.6,
+      "z": 6
+     },
+     "collidable": true,
+     "color": "#7c7a70",
+     "surface": "tile",
+     "surfaceStyle": "crates-floor",
+     "surfaceScale": 2.4,
+     "surfaceSeam": "#aba89b"
+    },
+    {
+     "id": "heaven-parapet",
+     "shape": "box",
+     "position": {
+      "x": 6.5,
+      "y": 2.05,
+      "z": -8.65
+     },
+     "rotationY": 0,
+     "size": {
+      "x": 5,
+      "y": 0.9,
+      "z": 0.3
+     },
+     "collidable": true,
+     "color": "#4f6b5a",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 2,
+     "surfaceSeam": "#9fb3a6"
+    },
+    {
+     "id": "left-low-crate",
+     "shape": "box",
+     "position": {
+      "x": -5.5,
+      "y": 0.75,
+      "z": -9.5
+     },
+     "rotationY": 0,
+     "size": {
+      "x": 2.4,
+      "y": 1.5,
+      "z": 1.6
+     },
+     "collidable": true,
+     "color": "#4f6b5a",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 2,
+     "surfaceSeam": "#9fb3a6"
+    },
+    {
+     "id": "back-divider",
+     "shape": "box",
+     "position": {
+      "x": -1,
+      "y": 1.8,
+      "z": -15.5
+     },
+     "rotationY": 0,
+     "size": {
+      "x": 2,
+      "y": 3.6,
+      "z": 1.4
+     },
+     "collidable": true,
+     "color": "#606364",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 2.6,
+     "surfaceSeam": "#b8b8ad"
+    }
+   ],
+   "playerSpawn": {
+    "position": {
+     "x": -8,
+     "y": 0,
+     "z": 12.5
+    },
+    "yaw": -1.15
+   },
+   "spawners": [
+    {
+     "id": "spawner-1",
+     "name": "Close Left Corner",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": {
+      "x": -5.2,
+      "y": 0,
+      "z": 7.2
+     },
+     "size": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "maxAlive": 1,
+     "spawnDelay": [
+      0.1,
+      0.2
+     ],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-2",
+     "name": "Close Right Corner",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": {
+      "x": 5.5,
+      "y": 0,
+      "z": 6.2
+     },
+     "size": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "maxAlive": 1,
+     "spawnDelay": [
+      0.1,
+      0.2
+     ],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-3",
+     "name": "Mid Head-Glitch",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": {
+      "x": 0,
+      "y": 0,
+      "z": -0.3
+     },
+     "size": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "maxAlive": 1,
+     "spawnDelay": [
+      0.1,
+      0.2
+     ],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-4",
+     "name": "Mid Left Peeker",
+     "kind": "fixed",
+     "actorTemplateId": "actor-1",
+     "position": {
+      "x": -8.6,
+      "y": 0,
+      "z": -3.2
+     },
+     "size": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "maxAlive": 1,
+     "spawnDelay": [
+      0.1,
+      0.2
+     ],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-5",
+     "name": "Mid Right Peeker",
+     "kind": "fixed",
+     "actorTemplateId": "actor-1",
+     "position": {
+      "x": 8.8,
+      "y": 0,
+      "z": -4.2
+     },
+     "size": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "maxAlive": 1,
+     "spawnDelay": [
+      0.1,
+      0.2
+     ],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-6",
+     "name": "Heaven Left Edge",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": {
+      "x": 2.6,
+      "y": 1.6,
+      "z": -9.8
+     },
+     "size": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "maxAlive": 1,
+     "spawnDelay": [
+      0.1,
+      0.2
+     ],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-7",
+     "name": "Heaven Deep Peeker",
+     "kind": "fixed",
+     "actorTemplateId": "actor-1",
+     "position": {
+      "x": 7.6,
+      "y": 1.6,
+      "z": -12.4
+     },
+     "size": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "maxAlive": 1,
+     "spawnDelay": [
+      0.1,
+      0.2
+     ],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-8",
+     "name": "Ground Left Cover",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": {
+      "x": -4.5,
+      "y": 0,
+      "z": -11.8
+     },
+     "size": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "maxAlive": 1,
+     "spawnDelay": [
+      0.1,
+      0.2
+     ],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-9",
+     "name": "Back Left Peeker",
+     "kind": "fixed",
+     "actorTemplateId": "actor-1",
+     "position": {
+      "x": -7.8,
+      "y": 0,
+      "z": -17.2
+     },
+     "size": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "maxAlive": 1,
+     "spawnDelay": [
+      0.1,
+      0.2
+     ],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-10",
+     "name": "Back Right Peeker",
+     "kind": "fixed",
+     "actorTemplateId": "actor-1",
+     "position": {
+      "x": 3.2,
+      "y": 0,
+      "z": -17.6
+     },
+     "size": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "maxAlive": 1,
+     "spawnDelay": [
+      0.1,
+      0.2
+     ],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-11",
+     "name": "Deep Left Entry Peeker",
+     "kind": "fixed",
+     "actorTemplateId": "actor-1",
+     "position": {
+      "x": -9.2,
+      "y": 0,
+      "z": 5.5
+     },
+     "size": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "maxAlive": 1,
+     "spawnDelay": [
+      0.1,
+      0.2
+     ],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-12",
+     "name": "Deep Right Entry Holder",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": {
+      "x": 9.4,
+      "y": 0,
+      "z": 4
+     },
+     "size": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "maxAlive": 1,
+     "spawnDelay": [
+      0.1,
+      0.2
+     ],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-13",
+     "name": "Baffle Off-Angle",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": {
+      "x": 2.4,
+      "y": 0,
+      "z": 1.8
+     },
+     "size": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "maxAlive": 1,
+     "spawnDelay": [
+      0.1,
+      0.2
+     ],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-14",
+     "name": "Mid Left Pillar Tight",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": {
+      "x": -4.2,
+      "y": 0,
+      "z": -2
+     },
+     "size": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "maxAlive": 1,
+     "spawnDelay": [
+      0.1,
+      0.2
+     ],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-15",
+     "name": "Heaven Parapet Head-Glitch",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": {
+      "x": 6.2,
+      "y": 1.6,
+      "z": -10
+     },
+     "size": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "maxAlive": 1,
+     "spawnDelay": [
+      0.1,
+      0.2
+     ],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-16",
+     "name": "Back Right Deep Pocket",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": {
+      "x": 9.5,
+      "y": 0,
+      "z": -17.8
+     },
+     "size": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "maxAlive": 1,
+     "spawnDelay": [
+      0.1,
+      0.2
+     ],
+     "faceTarget": true
+    }
+   ],
+   "actors": [
+    {
+     "id": "actor-1",
+     "name": "Jiggle Peeker",
+     "body": {
+      "shape": "humanoid",
+      "headSize": 1,
+      "bodyWidth": 0.44,
+      "bodyHeight": 0,
+      "look": "jett",
+      "weapon": "vandal"
+     },
+     "color": "#ff4655",
+     "behaviors": [
+      {
+       "kind": "strafe",
+       "speed": [
+        3.4,
+        4.6
+       ],
+       "counterStrafe": true,
+       "dwell": [
+        0.25,
+        0.5
+       ],
+       "travel": [
+        0.9,
+        1.6
+       ]
+      },
+      {
+       "kind": "shooter",
+       "difficulty": "hard",
+       "reaction": [
+        0.34,
+        0.44
+       ],
+       "cadence": "weapon",
+       "aimErrorDeg": 2.8,
+       "maxRangeM": 60,
+       "engage": "stop",
+       "resumeDelay": [
+        0.4,
+        0.8
+       ]
+      },
+      {
+       "kind": "respawn",
+       "delay": [
+        0.4,
+        0.9
+       ],
+       "mode": "never"
+      }
+     ]
+    },
+    {
+     "id": "actor-2",
+     "name": "Corner Holder",
+     "body": {
+      "shape": "humanoid",
+      "headSize": 1,
+      "bodyWidth": 0.44,
+      "bodyHeight": 0,
+      "look": "sova",
+      "weapon": "phantom"
+     },
+     "color": "#ff4655",
+     "behaviors": [
+      {
+       "kind": "shooter",
+       "difficulty": "hard",
+       "reaction": [
+        0.34,
+        0.44
+       ],
+       "cadence": "weapon",
+       "aimErrorDeg": 2.8,
+       "maxRangeM": 60,
+       "engage": "stop",
+       "resumeDelay": [
+        0.4,
+        0.8
+       ]
+      },
+      {
+       "kind": "respawn",
+       "delay": [
+        0.4,
+        0.9
+       ],
+       "mode": "never"
+      }
+     ]
+    }
+   ],
+   "rules": {
+    "duration": 60,
+    "scoring": "clicking",
+    "weapon": "vandal",
+    "playerMovable": true,
+    "fireMode": "hold",
+    "playerDeath": "endRound",
+    "spawnerPick": {
+     "pool": [
+      "spawner-1",
+      "spawner-2",
+      "spawner-3",
+      "spawner-4",
+      "spawner-5",
+      "spawner-6",
+      "spawner-7",
+      "spawner-8",
+      "spawner-9",
+      "spawner-10",
+      "spawner-11",
+      "spawner-12",
+      "spawner-13",
+      "spawner-14",
+      "spawner-15",
+      "spawner-16"
+     ],
+     "count": 9
+    }
+   }
+  }
+ }
+}

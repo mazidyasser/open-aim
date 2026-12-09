@@ -1,0 +1,166 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "vrf-extractor/1.0.0": {
+        "dependencies": {
+          "ValorantReplayParser": "0.1.0-alpha.3",
+          "ValorantReplayParser.Events": "0.1.0-alpha.3"
+        },
+        "runtime": {
+          "vrf-extractor.dll": {}
+        }
+      },
+      "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.0": {
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.25.52411"
+          }
+        }
+      },
+      "Microsoft.Extensions.Logging.Abstractions/10.0.0": {
+        "dependencies": {
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.0"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.Logging.Abstractions.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.25.52411"
+          }
+        }
+      },
+      "OozSharp/3.0.1": {
+        "runtime": {
+          "lib/net10.0/OozSharp.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "ValorantReplayParser/0.1.0-alpha.3": {
+        "dependencies": {
+          "ValorantReplayParser.Models": "0.1.0-alpha.3",
+          "ValorantReplayParser.Unreal": "0.1.0-alpha.3"
+        },
+        "runtime": {
+          "lib/net10.0/Replay.Valorant.dll": {
+            "assemblyVersion": "0.1.0.0",
+            "fileVersion": "0.1.0.0"
+          }
+        }
+      },
+      "ValorantReplayParser.Encoding/0.1.0-alpha.3": {
+        "dependencies": {
+          "OozSharp": "3.0.1",
+          "ValorantReplayParser.Models": "0.1.0-alpha.3"
+        },
+        "runtime": {
+          "lib/net10.0/Replay.Encoding.dll": {
+            "assemblyVersion": "0.1.0.0",
+            "fileVersion": "0.1.0.0"
+          }
+        }
+      },
+      "ValorantReplayParser.Events/0.1.0-alpha.3": {
+        "dependencies": {
+          "ValorantReplayParser": "0.1.0-alpha.3"
+        },
+        "runtime": {
+          "lib/net10.0/Replay.Valorant.Events.dll": {
+            "assemblyVersion": "0.1.0.0",
+            "fileVersion": "0.1.0.0"
+          }
+        }
+      },
+      "ValorantReplayParser.Models/0.1.0-alpha.3": {
+        "runtime": {
+          "lib/net10.0/Replay.Models.dll": {
+            "assemblyVersion": "0.1.0.0",
+            "fileVersion": "0.1.0.0"
+          }
+        }
+      },
+      "ValorantReplayParser.Unreal/0.1.0-alpha.3": {
+        "dependencies": {
+          "Microsoft.Extensions.Logging.Abstractions": "10.0.0",
+          "ValorantReplayParser.Encoding": "0.1.0-alpha.3",
+          "ValorantReplayParser.Models": "0.1.0-alpha.3"
+        },
+        "runtime": {
+          "lib/net10.0/Replay.Unreal.dll": {
+            "assemblyVersion": "0.1.0.0",
+            "fileVersion": "0.1.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "vrf-extractor/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-L3AdmZ1WOK4XXT5YFPEwyt0ep6l8lGIPs7F5OOBZc77Zqeo01Of7XXICy47628sdVl0v/owxYJTe86DTgFwKCA==",
+      "path": "microsoft.extensions.dependencyinjection.abstractions/10.0.0",
+      "hashPath": "microsoft.extensions.dependencyinjection.abstractions.10.0.0.nupkg.sha512"
+    },
+    "Microsoft.Extensions.Logging.Abstractions/10.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-FU/IfjDfwaMuKr414SSQNTIti/69bHEMb+QKrskRb26oVqpx3lNFXMjs/RC9ZUuhBhcwDM2BwOgoMw+PZ+beqQ==",
+      "path": "microsoft.extensions.logging.abstractions/10.0.0",
+      "hashPath": "microsoft.extensions.logging.abstractions.10.0.0.nupkg.sha512"
+    },
+    "OozSharp/3.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-YN01bHFU/He2fyfUZOKju7L7VPHzCueiLhMQntuij/sBHqpqnb8ZDTnOlceiX+g21tmfREIs5tsIFLDLj+XKWw==",
+      "path": "oozsharp/3.0.1",
+      "hashPath": "oozsharp.3.0.1.nupkg.sha512"
+    },
+    "ValorantReplayParser/0.1.0-alpha.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-1TWnT2cfOfAfV8FQOgGTwYQVE5FUJdNWrBMl7pUtswmTEL/5knarCviKKgNvj+pri292og6+DttiveZX1HI8GA==",
+      "path": "valorantreplayparser/0.1.0-alpha.3",
+      "hashPath": "valorantreplayparser.0.1.0-alpha.3.nupkg.sha512"
+    },
+    "ValorantReplayParser.Encoding/0.1.0-alpha.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-l6YW5E3wndhc56XETD17UayElIxZJ63tXNiMP85UTDDKXSytlee10LJGnmM1irK8qWSZB2aYYTdaNNgWaEdfwQ==",
+      "path": "valorantreplayparser.encoding/0.1.0-alpha.3",
+      "hashPath": "valorantreplayparser.encoding.0.1.0-alpha.3.nupkg.sha512"
+    },
+    "ValorantReplayParser.Events/0.1.0-alpha.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-aXCInV1gA6p84rzHIou9uL1X4e8G/eAQCCLLjGht9nwnrnhTPGFAUQFHhqa9QRQN2hgk2/qIWeGwrPz8xXJqzw==",
+      "path": "valorantreplayparser.events/0.1.0-alpha.3",
+      "hashPath": "valorantreplayparser.events.0.1.0-alpha.3.nupkg.sha512"
+    },
+    "ValorantReplayParser.Models/0.1.0-alpha.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-am83FX7uiz86uXJYNsMHSaSSU4MryVBcTSHH0QUYrDvVRVtTvFK1jAgZQIkKEoc4NMxqxNqOL4H5n79RydzgCw==",
+      "path": "valorantreplayparser.models/0.1.0-alpha.3",
+      "hashPath": "valorantreplayparser.models.0.1.0-alpha.3.nupkg.sha512"
+    },
+    "ValorantReplayParser.Unreal/0.1.0-alpha.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-nxRKI6pDWnG4wlOy6Ysyo0UBGqULiGn0IujOpTudnLgo5Z/xT6xmUrBXI+9Q0cM3/25xgWrJG4d7yFCEpkJl6Q==",
+      "path": "valorantreplayparser.unreal/0.1.0-alpha.3",
+      "hashPath": "valorantreplayparser.unreal.0.1.0-alpha.3.nupkg.sha512"
+    }
+  }
+}

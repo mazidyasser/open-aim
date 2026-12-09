@@ -81,6 +81,15 @@ contextBridge.exposeInMainWorld("__aimDesktop", {
     pick: () => ipcRenderer.invoke("aim:hitsound:pick"),
     read: () => ipcRenderer.invoke("aim:hitsound:read"),
   },
+  matchDuels: {
+    getApiKey: () => ipcRenderer.invoke("aim:matchDuels:getApiKey"),
+    setApiKey: (key) => ipcRenderer.invoke("aim:matchDuels:setApiKey", key),
+    fetchMatch: (payload) => ipcRenderer.invoke("aim:matchDuels:fetchMatch", payload),
+    pickVrf: () => ipcRenderer.invoke("aim:matchDuels:pickAndParseVrf"),
+    parseVrf: (filePath) => ipcRenderer.invoke("aim:matchDuels:parseVrfPath", filePath),
+    stageDuel: (payload) => ipcRenderer.invoke("aim:matchDuels:stageDuel", payload),
+    saveToStudio: (payload) => ipcRenderer.invoke("aim:matchDuels:saveToStudio", payload),
+  },
   workshop: {
     login: () => ipcRenderer.invoke("aim:workshop:login"),
     status: () => ipcRenderer.invoke("aim:workshop:status"),

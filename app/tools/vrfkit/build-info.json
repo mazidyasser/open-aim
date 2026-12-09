@@ -1,0 +1,6 @@
+{
+  "commit": "fb63d5442f94f45d2afaf7c6373153384ca82b8c",
+  "executable_sha256": "39265140cd32453f979adafe21438232e177bf118a91c8895b22726fd781a91c",
+  "tag": "v0.7.0",
+  "target": "x86_64-pc-windows-msvc"
+}

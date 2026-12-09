@@ -1,0 +1,464 @@
+{
+ "item": {
+  "name": "Operator — Long Angle Flicks",
+  "description": "Long-range sniper lane (25–45 m) with safe defender cover, mid choke pillars, and a 2.0 m back catwalk. Hold tight angles against randomized wide-swingers and deep holders (7 of 12 spots each round; buy Marshal/Outlaw anytime).",
+  "shareCode": "c4055a1400000107",
+  "sceneKey": "set-c4055a1400000107",
+  "mapId": null,
+  "type": "basic",
+  "sort": 11,
+  "status": 1,
+  "featured": false,
+  "playCount": 0,
+  "createTime": "2026-12-07 18:43:00",
+  "updateTime": "2026-12-07 18:43:00"
+ },
+ "scene": {
+  "name": "Operator — Long Angle Flicks",
+  "description": "Long-range sniper lane (25–45 m) with safe defender cover, mid choke pillars, and a 2.0 m back catwalk. Hold tight angles against randomized wide-swingers and deep holders (7 of 12 spots each round; buy Marshal/Outlaw anytime).",
+  "shareCode": "c4055a1400000107",
+  "sceneKey": "set-c4055a1400000107",
+  "authorNickname": "open-aim",
+  "authorUid": "local",
+  "blockCount": 14,
+  "createTime": "2026-12-07 18:43:00",
+  "updateTime": "2026-12-07 18:43:00",
+  "schemaVersion": 2,
+  "sceneHash": "c4055a1400000107",
+  "doc": {
+   "schemaVersion": 2,
+   "meta": {
+    "id": "set-c4055a1400000107",
+    "name": "Operator — Long Angle Flicks",
+    "seed": 40550107,
+    "createdAt": 0
+   },
+   "environment": {
+    "skyColor": "#a4bac4",
+    "fogNear": 55,
+    "fogFar": 120,
+    "ambientIntensity": 1.35,
+    "keyLightIntensity": 1.65,
+    "lightingVersion": 2,
+    "fogEnabled": false,
+    "studioArenaSize": 56
+   },
+   "blocks": [
+    {
+     "id": "ground",
+     "shape": "box",
+     "position": { "x": 0, "y": -0.2, "z": 0 },
+     "rotationY": 0,
+     "size": { "x": 24, "y": 0.4, "z": 56 },
+     "collidable": true,
+     "color": "#8f8d82",
+     "surface": "tile",
+     "surfaceStyle": "crates-floor",
+     "surfaceScale": 2.8,
+     "surfaceSeam": "#aba89b"
+    },
+    {
+     "id": "arena-left",
+     "shape": "box",
+     "position": { "x": -12.15, "y": 3.0, "z": 0 },
+     "rotationY": 0,
+     "size": { "x": 0.3, "y": 6, "z": 56.6 },
+     "collidable": true,
+     "color": "#4f5151",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.4,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "arena-right",
+     "shape": "box",
+     "position": { "x": 12.15, "y": 3.0, "z": 0 },
+     "rotationY": 0,
+     "size": { "x": 0.3, "y": 6, "z": 56.6 },
+     "collidable": true,
+     "color": "#4f5151",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.4,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "arena-back",
+     "shape": "box",
+     "position": { "x": 0, "y": 3.0, "z": -28.15 },
+     "rotationY": 0,
+     "size": { "x": 24, "y": 6, "z": 0.3 },
+     "collidable": true,
+     "color": "#4f5151",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.4,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "arena-front",
+     "shape": "box",
+     "position": { "x": 0, "y": 3.0, "z": 28.15 },
+     "rotationY": 0,
+     "size": { "x": 24, "y": 6, "z": 0.3 },
+     "collidable": true,
+     "color": "#4f5151",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.4,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "spawn-wall-l",
+     "shape": "box",
+     "position": { "x": -6.5, "y": 2.2, "z": 18.5 },
+     "rotationY": 0,
+     "size": { "x": 11.0, "y": 4.4, "z": 0.6 },
+     "collidable": true,
+     "color": "#5a5d5e",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.2,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "spawn-wall-r",
+     "shape": "box",
+     "position": { "x": 8.0, "y": 2.2, "z": 18.5 },
+     "rotationY": 0,
+     "size": { "x": 8.0, "y": 4.4, "z": 0.6 },
+     "collidable": true,
+     "color": "#5a5d5e",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.2,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "op-peeker-cover",
+     "shape": "box",
+     "position": { "x": 1.8, "y": 2.0, "z": 13.0 },
+     "rotationY": 0,
+     "size": { "x": 2.6, "y": 4.0, "z": 1.4 },
+     "collidable": true,
+     "color": "#606364",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 2.6,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "mid-wing-l",
+     "shape": "box",
+     "position": { "x": -7.6, "y": 2.2, "z": 2.0 },
+     "rotationY": 0,
+     "size": { "x": 8.8, "y": 4.4, "z": 1.2 },
+     "collidable": true,
+     "color": "#5a5d5e",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.2,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "mid-wing-r",
+     "shape": "box",
+     "position": { "x": 7.6, "y": 2.2, "z": -4.0 },
+     "rotationY": 0,
+     "size": { "x": 8.8, "y": 4.4, "z": 1.2 },
+     "collidable": true,
+     "color": "#5a5d5e",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 3.2,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "mid-crate-c",
+     "shape": "box",
+     "position": { "x": -0.8, "y": 0.7, "z": -8.0 },
+     "rotationY": 0,
+     "size": { "x": 2.6, "y": 1.4, "z": 1.8 },
+     "collidable": true,
+     "color": "#4f6b5a",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 2.0,
+     "surfaceSeam": "#9fb3a6"
+    },
+    {
+     "id": "deep-pillar-l",
+     "shape": "box",
+     "position": { "x": -6.2, "y": 2.0, "z": -14.5 },
+     "rotationY": 0,
+     "size": { "x": 2.6, "y": 4.0, "z": 1.6 },
+     "collidable": true,
+     "color": "#606364",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 2.6,
+     "surfaceSeam": "#b8b8ad"
+    },
+    {
+     "id": "back-catwalk",
+     "shape": "box",
+     "position": { "x": 0, "y": 1.0, "z": -23.0 },
+     "rotationY": 0,
+     "size": { "x": 16.0, "y": 2.0, "z": 5.0 },
+     "collidable": true,
+     "color": "#7c7a70",
+     "surface": "tile",
+     "surfaceStyle": "crates-floor",
+     "surfaceScale": 2.6,
+     "surfaceSeam": "#aba89b"
+    },
+    {
+     "id": "catwalk-rail",
+     "shape": "box",
+     "position": { "x": 0, "y": 2.45, "z": -20.65 },
+     "rotationY": 0,
+     "size": { "x": 4.8, "y": 0.9, "z": 0.3 },
+     "collidable": true,
+     "color": "#4f6b5a",
+     "surface": "tile",
+     "surfaceStyle": "crates-wall",
+     "surfaceScale": 2.0,
+     "surfaceSeam": "#9fb3a6"
+    }
+   ],
+   "playerSpawn": {
+    "position": { "x": -8.2, "y": 0, "z": 21.5 },
+    "yaw": -1.1
+   },
+   "spawners": [
+    {
+     "id": "spawner-1",
+     "name": "Close Left Cross",
+     "kind": "fixed",
+     "actorTemplateId": "actor-1",
+     "position": { "x": -3.2, "y": 0, "z": -1.2 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-2",
+     "name": "Mid Right Swing",
+     "kind": "fixed",
+     "actorTemplateId": "actor-1",
+     "position": { "x": 3.4, "y": 0, "z": -7.2 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-3",
+     "name": "Mid Box Head-Glitch",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": { "x": -0.8, "y": 0, "z": -10.0 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-4",
+     "name": "Mid Left Deep Hold",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": { "x": -8.4, "y": 0, "z": -3.5 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-5",
+     "name": "Mid Right Deep Hold",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": { "x": 8.6, "y": 0, "z": -9.5 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-6",
+     "name": "Deep Left Pillar Swing",
+     "kind": "fixed",
+     "actorTemplateId": "actor-1",
+     "position": { "x": -4.2, "y": 0, "z": -16.8 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-7",
+     "name": "Deep Right Cross",
+     "kind": "fixed",
+     "actorTemplateId": "actor-1",
+     "position": { "x": 4.8, "y": 0, "z": -16.4 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-8",
+     "name": "Catwalk Left Peeker",
+     "kind": "fixed",
+     "actorTemplateId": "actor-1",
+     "position": { "x": -4.8, "y": 2.0, "z": -22.2 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-9",
+     "name": "Catwalk Center Rail",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": { "x": 0, "y": 2.0, "z": -22.4 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-10",
+     "name": "Catwalk Right Peeker",
+     "kind": "fixed",
+     "actorTemplateId": "actor-1",
+     "position": { "x": 5.0, "y": 2.0, "z": -22.6 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-11",
+     "name": "Far Left Ground",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": { "x": -9.6, "y": 0, "z": -21.0 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    },
+    {
+     "id": "spawner-12",
+     "name": "Far Right Ground",
+     "kind": "fixed",
+     "actorTemplateId": "actor-2",
+     "position": { "x": 9.6, "y": 0, "z": -21.0 },
+     "size": { "x": 0, "y": 0, "z": 0 },
+     "maxAlive": 1,
+     "spawnDelay": [0.1, 0.2],
+     "faceTarget": true
+    }
+   ],
+   "actors": [
+    {
+     "id": "actor-1",
+     "name": "Lane Crosser",
+     "body": {
+      "shape": "humanoid",
+      "headSize": 1,
+      "bodyWidth": 0.44,
+      "bodyHeight": 0,
+      "look": "jett",
+      "weapon": "vandal"
+     },
+     "color": "#ff4655",
+     "behaviors": [
+      {
+       "kind": "strafe",
+       "speed": [4.4, 5.3],
+       "counterStrafe": true,
+       "dwell": [0.25, 0.55],
+       "travel": [1.8, 2.8]
+      },
+      {
+       "kind": "shooter",
+       "difficulty": "hard",
+       "reaction": [0.40, 0.54],
+       "cadence": "weapon",
+       "aimErrorDeg": 3.0,
+       "maxRangeM": 80,
+       "engage": "stop",
+       "resumeDelay": [0.45, 0.85]
+      },
+      {
+       "kind": "respawn",
+       "delay": [0.4, 0.9],
+       "mode": "never"
+      }
+     ]
+    },
+    {
+     "id": "actor-2",
+     "name": "Long Holder",
+     "body": {
+      "shape": "humanoid",
+      "headSize": 1,
+      "bodyWidth": 0.44,
+      "bodyHeight": 0,
+      "look": "chamber",
+      "weapon": "guardian"
+     },
+     "color": "#ff4655",
+     "behaviors": [
+      {
+       "kind": "shooter",
+       "difficulty": "hard",
+       "reaction": [0.42, 0.56],
+       "cadence": "weapon",
+       "aimErrorDeg": 2.8,
+       "maxRangeM": 80,
+       "engage": "stop",
+       "resumeDelay": [0.45, 0.85]
+      },
+      {
+       "kind": "respawn",
+       "delay": [0.4, 0.9],
+       "mode": "never"
+      }
+     ]
+    }
+   ],
+   "rules": {
+    "duration": 60,
+    "scoring": "clicking",
+    "weapon": "operator",
+    "playerMovable": true,
+    "fireMode": "single",
+    "playerDeath": "endRound",
+    "spawnerPick": {
+     "pool": [
+      "spawner-1",
+      "spawner-2",
+      "spawner-3",
+      "spawner-4",
+      "spawner-5",
+      "spawner-6",
+      "spawner-7",
+      "spawner-8",
+      "spawner-9",
+      "spawner-10",
+      "spawner-11",
+      "spawner-12"
+     ],
+     "count": 7
+    }
+   }
+  }
+ }
+}

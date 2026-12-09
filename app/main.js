@@ -7,6 +7,7 @@ const fs = require("fs");
 const http = require("http");
 const path = require("path");
 const crypto = require("crypto");
+const { execFile } = require("child_process");
 const backups = require("./backups");
 const studio = require("./studio-store");
 const communityFeed = require("./community-feed");
@@ -172,12 +173,16 @@ const WORKSHOP_3D_JS = fs.readFileSync(path.join(__dirname, "workshop-3d-covers.
 const VALORANT_IMPORT_JS = ["valorant-import.js", "valorant-import-ui.js"]
   .map(name => fs.readFileSync(path.join(__dirname, name), "utf-8")).join("\n");
 const VALORANT_IMPORT_CSS = fs.readFileSync(path.join(__dirname, "valorant-import.css"), "utf-8");
+const MATCH_DUELS_OVERLAY_JS = fs.readFileSync(path.join(__dirname, "match-duels-overlay.js"), "utf-8");
+const MATCH_DUELS_OVERLAY_CSS = fs.readFileSync(path.join(__dirname, "match-duels-overlay.css"), "utf-8");
 const RELEASE_UPDATES_JS = fs.readFileSync(path.join(__dirname, "release-updates-ui.js"), "utf-8");
 const RELEASE_UPDATES_CSS = fs.readFileSync(path.join(__dirname, "release-updates.css"), "utf-8");
 
 // Shooting error graph (shooting-error.js). The game's frame loop is served with one extra
 // call that hands every shot (its total spread and the spray part) to the graph.
 const SHOT_GRAPH_JS = fs.readFileSync(path.join(__dirname, "shooting-error.js"), "utf-8");
+// Crosshair position helper (crosshair-helper.js): peripheral head-level bracket + placement meter.
+const CROSSHAIR_HELPER_JS = fs.readFileSync(path.join(__dirname, "crosshair-helper.js"), "utf-8");
 // App name: "openVaim" in the lobby's top-left and the window title (brand-name.js).
 const BRAND_NAME_JS = fs.readFileSync(path.join(__dirname, "brand-name.js"), "utf-8");
 // Settings > Language tab (language.js). The translation itself: app/i18n/<code>.json maps the
@@ -239,8 +244,10 @@ const UI_SCRIPTS = [
   ["WORKSHOP LAYOUT", WORKSHOP_LAYOUT_JS],
   ["WORKSHOP 3D COVERS", WORKSHOP_3D_JS],
   ["SHOT GRAPH", SHOT_GRAPH_JS],
+  ["CROSSHAIR HELPER", CROSSHAIR_HELPER_JS],
   ["RELEASE UPDATES", RELEASE_UPDATES_JS],
   ["VALORANT IMPORT", VALORANT_IMPORT_JS],
+  ["MATCH DUELS OVERLAY", MATCH_DUELS_OVERLAY_JS],
   ["BRAND NAME", BRAND_NAME_JS],
 ];
 // The startup screen goes in on its own, straight away (see createWindow).
@@ -259,7 +266,7 @@ const UI_SCRIPT_BATCH = UI_SCRIPTS.map(([name, source]) => uiScriptRun(name, sou
 // site's own green one. The game window is left alone (it adds these itself, see createWindow);
 // it is recognised by "Electron" in its user agent. Desktop-only features still need the game window.
 const noCloseTag = (text, tag) => text.replace(new RegExp(`</${tag}`, "gi"), `<\\/${tag}`);
-const BROWSER_HEAD = `<style id="aim-browser-theme">${noCloseTag([HIDE_CSS, UI_CSS, THEME_CSS, OFFLINE_CSS].join("\n"), "style")}</style>`;
+const BROWSER_HEAD = `<style id="aim-browser-theme">${noCloseTag([HIDE_CSS, UI_CSS, THEME_CSS, OFFLINE_CSS, MATCH_DUELS_OVERLAY_CSS].join("\n"), "style")}</style>`;
 const BROWSER_BODY = `<script>${noCloseTag(STARTUP_SCREEN_RUN, "script")}</script><script>${noCloseTag(UI_SCRIPT_BATCH, "script")}</script>`;
 function themedForBrowser(html) {
   let out = html.replace(/<\/head>/i, (m) => BROWSER_HEAD + m); // function: no $ patterns
@@ -269,6 +276,8 @@ function themedForBrowser(html) {
 const SHOT_LOOP_FILE = "/next/js/OkAdunfX.js";
 const SHOT_LOOP_FROM = 'xe.kind==="shot"&&(Kt.push(xe.tick*ve)';
 const SHOT_LOOP_TO = 'xe.kind==="shot"&&(window.__aimShot?.(xe),Kt.push(xe.tick*ve)';
+const CROSSHAIR_POS_FROM = 'const Ze=t.preaimAssist?.current,Ae=!!Ze&&(Ze.line||Ze.spots);';
+const CROSSHAIR_POS_TO = '(()=>{const S=t.__chPos??(t.__chPos={t:-1/0,cfgMs:0,on:!1,st:"ok",act:!1,doc:null,tpl:null,xe:null});const now=performance.now();if(now-S.cfgMs>=200){S.cfgMs=now;let m="off",dz="off";try{m=localStorage.getItem("es-crosshair-helper")||"off";dz=localStorage.getItem("es-ch-deadzone")||"off"}catch{}S.on=(m!=="off"&&m!=="")||dz==="on"}if(!S.on||t.phase.current!=="running"){if(S.act){S.act=!1;globalThis.__aimCrosshairPos?.({active:!1,phase:t.phase.current})}return}if(Fe-S.t<xv&&Fe>=S.t)return;S.t=Fe;S.act=!0;r.camera.updateMatrixWorld();const v=r.camera.matrixWorld.elements,eye={x:v[12],y:v[13],z:v[14]},ml=Math.hypot(v[8],v[9],v[10])||1,dir={x:-v[8]/ml,y:-v[9]/ml,z:-v[10]/ml},doc=ut||Ds,alive=!(ce?.player?.health!==void 0&&ce.player.health<=0),pv=ce?.player?.velocity,spd=pv?Math.hypot(pv.x||0,pv.z||0):0,grd=ce?.player?.grounded!==!1;if(doc&&S.doc!==doc){S.doc=doc;S.tpl=new Map((doc.actors||[]).map(a=>[a.id,a]));S.xe=un()||(doc.blocks?.length?Ol(doc.blocks,null):null)}const xe=un()||S.xe;let bot=null;if(S.tpl&&ce?.actors){let best=1/0;for(const act of ce.actors){if(!act.alive||!act.visible)continue;const tpl=S.tpl.get(act.templateId);if(!tpl)continue;const M=Is(act,tpl,Gn(Fe,act.id)),p=_s(r.camera,M);if(!p||Math.abs(p.x)>.25||Math.abs(p.y)>.4)continue;const sc=Math.hypot(p.x,p.y*.7);if(sc>=best)continue;if(xe&&!Fs(xe,eye,M))continue;best=sc;bot={M,p}}}if(bot){const dm=Py(eye,dir,bot.M),dh=Math.hypot(bot.M.x-eye.x,bot.M.z-eye.z),deg=dh>.25&&Number.isFinite(dm)?Math.atan2(dm,dh)*180/Math.PI:0,st=Rv(dm,S.st);S.st=st;globalThis.__aimCrosshairPos?.({active:!0,alive,spd,grd,deltaM:dm,ndcY:bot.p.y,deg,state:st,surface:"wall",near:!1,guessed:!1,distH:dh,t:Fe});return}if(xe){let m=Vc(xe,eye,dir,ce?.player?.position?.y??0);if(m.surface==="wall"&&Math.abs(m.delta)>jo){const pit=Math.asin(Math.min(1,Math.max(-1,dir.y))),yaw=Math.atan2(-dir.x,-dir.z),cosP=Math.cos(pit),tanP=Math.tan(pit),maxH=Number.isFinite(m.distance)?m.distance*cosP-rr:ir,arr=[];$f(xe,eye,yaw,tanP,Uc,maxH,arr);const bf=Nl(arr);if(bf&&Math.abs(bf.e)+.05<Math.abs(m.delta)){const hy=bf.standY+Xn;m={...m,delta:bf.e,mark:{x:eye.x-Math.sin(yaw)*bf.reach,y:hy,z:eye.z-Math.cos(yaw)*bf.reach},guessed:!1}}}const a=Wc(m),st=m.surface==="wall"?Rv(m.delta,S.st):a,p=_s(r.camera,m.mark),dh=Math.hypot(m.mark.x-eye.x,m.mark.z-eye.z),deg=dh>.25&&Number.isFinite(m.delta)?Math.atan2(m.delta,dh)*180/Math.PI:Math.asin(Math.min(1,Math.max(-1,dir.y)))*180/Math.PI;S.st=st;globalThis.__aimCrosshairPos?.({active:!0,alive,spd,grd,deltaM:m.delta,ndcY:p?p.y:null,deg,state:st,surface:m.surface,near:!!m.near,guessed:!!m.guessed,distH:dh,t:Fe})}else{const pitch=Math.asin(Math.min(1,Math.max(-1,dir.y))),deg=pitch*180/Math.PI,st=Math.abs(deg)<=1.2?"ok":deg<0?"low":"high",fovRad=(r.camera.getEffectiveFOV?.()||r.camera.fov||71)*Math.PI/360,ndcY=fovRad>0?Math.tan(-pitch)/Math.tan(fovRad):null;S.st=st;globalThis.__aimCrosshairPos?.({active:!0,alive,spd,grd,deltaM:Math.tan(pitch)*10,ndcY,deg,state:st,surface:"wall",near:!1,guessed:!1,distH:10,t:Fe})}})();' + CROSSHAIR_POS_FROM;
 
 // The runtime translator (dictionary wrapper) was retired in batch 111 (6 Nov 2026): every served screen is direct
 // English in code and data; see previews/direct-english/batch-111-translator-retire/README.md.
@@ -295,6 +304,7 @@ const WORKSHOP_REDIRECT = `http://127.0.0.1:${PORT}/api/local/workshop/oauth/cal
 // An upload the moderator is trying out before deciding: listed in VALORANT Training and
 // served like a drill of their own until it is decided or the game closes.
 let reviewPreview = null;
+let matchDuelPreview = null;
 const WORKSHOP_SESSION_FILE = path.join(app.getPath("userData"), "workshop-session.json");
 let oauthPending = null;
 // A session is only ever sent to the service that issued it: switching between the
@@ -801,6 +811,46 @@ async function handle(req, res) {
     sendJson(req, res, { success: true, user: null, scoreSync: null });
     return;
   }
+  if (requested === "/api/local/match-duels/stage" && req.method === "POST") {
+    let raw = "";
+    req.on("data", (c) => { raw += c; if (raw.length > 5 * 1024 * 1024) req.destroy(); });
+    req.on("end", () => {
+      try {
+        const body = JSON.parse(raw || "{}");
+        sendJson(req, res, stageMatchDuel(body));
+      } catch (err) {
+        res.writeHead(400, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ error: err?.message || "Invalid duel payload." }));
+      }
+    });
+    return;
+  }
+  if (requested === "/api/local/match-duels/fetch" && req.method === "POST") {
+    let raw = "";
+    req.on("data", (c) => { raw += c; if (raw.length > 1024 * 1024) req.destroy(); });
+    req.on("end", async () => {
+      try {
+        const body = JSON.parse(raw || "{}");
+        sendJson(req, res, await fetchValorantMatch(body));
+      } catch (err) {
+        sendJson(req, res, { ok: false, error: err?.message || "Failed to fetch match." });
+      }
+    });
+    return;
+  }
+  if (requested === "/api/local/match-duels/parse-vrf" && req.method === "POST") {
+    let raw = "";
+    req.on("data", (c) => { raw += c; if (raw.length > 1024 * 1024) req.destroy(); });
+    req.on("end", async () => {
+      try {
+        const body = JSON.parse(raw || "{}");
+        sendJson(req, res, await parseVrfReplayFile(body.filePath));
+      } catch (err) {
+        sendJson(req, res, { ok: false, error: err?.message || "Failed to parse .vrf replay." });
+      }
+    });
+    return;
+  }
   // The site's scenario editor is replaced by the Studio.
   if (requested === "/aim/studio" || requested.startsWith("/aim/studio/")) {
     res.writeHead(302, { Location: STUDIO_PATH }).end();
@@ -828,7 +878,7 @@ async function handle(req, res) {
   // The training list also carries the player's Studio drills (studio-store.js), newest first,
   // and while you record a copycat's run, the recording scene.
   const rec = studio.recording();
-  const mine = [reviewPreview, rec, ...studio.all(), ...downloadedList()].filter(Boolean); // workshop-download-v1: downloads last
+  const mine = [reviewPreview, matchDuelPreview, rec, ...studio.all(), ...downloadedList()].filter(Boolean); // workshop-download-v1: downloads last
   // Community pictures from the workshop service: a cover the moderator set
   // (/pw/covers/<code>-<version>[-s].jpg, the address the page builds from coverCode)
   // and a creator's Discord picture (/api/local/workshop/avatar/<code>).
@@ -1046,8 +1096,12 @@ async function handle(req, res) {
     const file = override && isFile(override) ? override : resolve(requested)[1];
     if (file) {
       const source = fs.readFileSync(file, "utf-8");
-      if (!source.includes(SHOT_LOOP_FROM)) console.log("SHOT GRAPH: frame loop changed, graph gets no shots");
-      const body = Buffer.from(source.replace(SHOT_LOOP_FROM, SHOT_LOOP_TO), "utf-8");
+      let patched = source;
+      if (!patched.includes(SHOT_LOOP_FROM)) console.log("SHOT GRAPH: frame loop changed, graph gets no shots");
+      else patched = patched.replace(SHOT_LOOP_FROM, () => SHOT_LOOP_TO);
+      if (!patched.includes(CROSSHAIR_POS_FROM)) console.log("CROSSHAIR HELPER: frame loop changed, helper gets no samples");
+      else patched = patched.replace(CROSSHAIR_POS_FROM, () => CROSSHAIR_POS_TO);
+      const body = Buffer.from(patched, "utf-8");
       res.writeHead(200, { "Content-Type": "text/javascript", "Content-Length": body.length, "Cache-Control": "no-cache" });
       res.end(req.method === "HEAD" ? undefined : body);
       return;
@@ -1130,6 +1184,14 @@ function createWindow(url) {
     webPreferences: { backgroundThrottling: false, preload: path.join(__dirname, "preload.js") },
   });
   win.maximize();
+  win.webContents.on("console-message", (_e, level, msg, line, src) => {
+    if (level >= 2) {
+      try {
+        const logPath = path.join(app.getPath("userData"), "renderer-errors.log");
+        fs.appendFileSync(logPath, `[${new Date().toISOString()}] L${level} ${msg} (${src}:${line})\n`);
+      } catch {}
+    }
+  });
   // Game pages: show the window once the theme and startup screen are in, so the
   // half-loaded lobby never flashes first. The fallback keeps it from staying hidden.
   let shown = false;
@@ -1153,6 +1215,7 @@ function createWindow(url) {
       win.webContents.insertCSS(THEME_CSS),
       win.webContents.insertCSS(OFFLINE_CSS),
       win.webContents.insertCSS(VALORANT_IMPORT_CSS),
+      win.webContents.insertCSS(MATCH_DUELS_OVERLAY_CSS),
       win.webContents.insertCSS(RELEASE_UPDATES_CSS),
       win.webContents.mainFrame.executeJavaScript(STARTUP_SCREEN_RUN).catch((err) => console.log(`STARTUP SCREEN: ${err}`)),
     ]).catch(() => {}).finally(show);
@@ -1341,6 +1404,219 @@ ipcMain.handle("aim:hitsound:read", () => {
     return { name: String(meta.name || meta.file).slice(0, 120), data: bytes.toString("base64") };
   } catch { return null; }
 });
+
+// Match Duels: HenrikDev VALORANT match fetcher + ephemeral staged duel slot.
+const MATCH_DUELS_CFG = path.join(app.getPath("userData"), "match-duels.json");
+const matchFetchCache = new Map();
+function readMatchDuelsKey() {
+  try {
+    const cfg = JSON.parse(fs.readFileSync(MATCH_DUELS_CFG, "utf-8"));
+    if (cfg && typeof cfg.apiKey === "string" && cfg.apiKey.trim()) return { key: cfg.apiKey.trim(), fromEnv: false };
+  } catch {}
+  if (process.env.HENRIKDEV_API_KEY && process.env.HENRIKDEV_API_KEY.trim()) {
+    return { key: process.env.HENRIKDEV_API_KEY.trim(), fromEnv: true };
+  }
+  return { key: "", fromEnv: false };
+}
+function maskKey(k) {
+  if (!k) return "";
+  if (k.length <= 10) return `${k.slice(0, 3)}…`;
+  return `${k.slice(0, 6)}…${k.slice(-4)}`;
+}
+function stageMatchDuel({ doc, name, description } = {}) {
+  if (!doc || doc.schemaVersion !== 2 || !doc.meta) throw new Error("Invalid duel scene.");
+  const code = "d0" + crypto.randomBytes(7).toString("hex");
+  const nowStr = new Date().toISOString().replace("T", " ").slice(0, 19);
+  const title = String(name || doc.meta.name || "Match Duel").slice(0, 60);
+  const desc = String(description || "Match Duel replay").slice(0, 300);
+  doc.meta.id = `studio-${code}`;
+  const text = JSON.stringify(doc);
+  const item = {
+    createTime: nowStr, description: desc, docBytes: text.length, featured: false,
+    mapId: doc.environment && doc.environment.map ? doc.environment.map : null,
+    name: title, parSeconds: null, playCount: 0, sceneKey: `studio-${code}`,
+    shareCode: code, sort: 90, status: 1, type: "aim", updateTime: nowStr,
+  };
+  const scene = {
+    authorNickname: "Match Duels", authorUid: "local", blockCount: (doc.blocks || []).length,
+    createTime: nowStr, description: desc, docBytes: text.length, name: title, playCount: 0,
+    sceneHash: crypto.createHash("sha1").update(text).digest("hex").slice(0, 16),
+    sceneKey: item.sceneKey, schemaVersion: 2, shareCode: code, updateTime: nowStr, doc: text,
+  };
+  matchDuelPreview = { item, scene };
+  return { code };
+}
+async function fetchValorantMatch({ matchId, region } = {}) {
+  const id = String(matchId || "").trim().toLowerCase();
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id)) {
+    return { ok: false, error: "Invalid Match ID format." };
+  }
+  if (matchFetchCache.has(id)) return { ok: true, data: matchFetchCache.get(id), cached: true };
+  const { key } = readMatchDuelsKey();
+  const headers = { Accept: "application/json", "User-Agent": "openVaim-MatchDuels/1.0" };
+  if (key) headers.Authorization = key;
+
+  const tryUrl = async (url) => {
+    const r = await fetch(url, { headers });
+    let json = null;
+    try { json = await r.json(); } catch {}
+    return { status: r.status, ok: r.ok, json };
+  };
+
+  // Try HenrikDev v2 first (auto-detects region).
+  const v2 = await tryUrl(`https://api.henrikdev.xyz/valorant/v2/match/${encodeURIComponent(id)}`);
+  if (v2.ok && v2.json?.data) {
+    matchFetchCache.set(id, v2.json.data);
+    return { ok: true, data: v2.json.data };
+  }
+  if (v2.status === 401 || v2.status === 403) {
+    return {
+      ok: false,
+      status: v2.status,
+      needsKey: true,
+      error: key
+        ? "HenrikDev API key was rejected (401/403). Check your key in API Key settings."
+        : "HenrikDev API key required to fetch live matches. Click 'API Key' to add a free key (or use Sample / JSON).",
+    };
+  }
+  // Fallback to HenrikDev v4 across chosen or common regions.
+  const regions = region && region !== "auto" ? [region] : ["eu", "na", "ap", "kr", "br", "latam"];
+  for (const reg of regions) {
+    const v4 = await tryUrl(`https://api.henrikdev.xyz/valorant/v4/match/${encodeURIComponent(reg)}/${encodeURIComponent(id)}`);
+    if (v4.ok && v4.json?.data) {
+      matchFetchCache.set(id, v4.json.data);
+      return { ok: true, data: v4.json.data };
+    }
+    if (v4.status === 401 || v4.status === 403) {
+      return { ok: false, status: v4.status, needsKey: true, error: "HenrikDev API key required (401/403)." };
+    }
+  }
+  const msg = v2.json?.errors?.[0]?.message || v2.json?.message || `Match not found (HTTP ${v2.status}).`;
+  return { ok: false, status: v2.status, error: msg };
+}
+ipcMain.handle("aim:matchDuels:getApiKey", () => {
+  const { key, fromEnv } = readMatchDuelsKey();
+  return { hasKey: !!key, masked: maskKey(key), fromEnv };
+});
+ipcMain.handle("aim:matchDuels:setApiKey", (_e, rawKey) => {
+  const key = String(rawKey || "").trim();
+  if (!key) {
+    if (fs.existsSync(MATCH_DUELS_CFG)) fs.rmSync(MATCH_DUELS_CFG, { force: true });
+    return { ok: true, hasKey: false };
+  }
+  fs.writeFileSync(MATCH_DUELS_CFG, JSON.stringify({ apiKey: key }), "utf-8");
+  return { ok: true, hasKey: true, masked: maskKey(key) };
+});
+const VRF_CACHE_DIR = path.join(app.getPath("userData"), "vrf-cache");
+function resolveVrfExtractorPath() {
+  const candidates = [
+    path.join(__dirname, "tools", "vrf-extractor", "publish", "vrf-extractor.exe"),
+    path.join(process.resourcesPath || "", "tools", "vrf-extractor", "publish", "vrf-extractor.exe"),
+    path.join(__dirname, "tools", "vrf-extractor", "publish", "vrf-extractor"),
+  ];
+  for (const p of candidates) {
+    if (p && fs.existsSync(p)) return p;
+  }
+  return null;
+}
+
+async function enrichVrfPlayerNames(vrfData) {
+  if (!vrfData || !vrfData.matchId || !Array.isArray(vrfData.players)) return;
+  const { key } = readMatchDuelsKey();
+  if (!key) return;
+  try {
+    const res = await fetchValorantMatch({ matchId: vrfData.matchId, region: "auto" });
+    if (!res?.ok || !res.data) return;
+    const apiPlayers = Array.isArray(res.data.players)
+      ? res.data.players
+      : (Array.isArray(res.data.players?.all_players) ? res.data.players.all_players : []);
+    const byPuuid = new Map();
+    for (const p of apiPlayers) {
+      if (p?.puuid && p?.name) byPuuid.set(String(p.puuid).toLowerCase(), { name: p.name, tag: p.tag || "" });
+    }
+    for (const pl of vrfData.players) {
+      const hit = byPuuid.get(String(pl.puuid || "").toLowerCase());
+      if (hit) {
+        pl.name = hit.name;
+        pl.tag = hit.tag;
+      }
+    }
+  } catch {}
+}
+
+async function parseVrfReplayFile(filePath) {
+  const target = String(filePath || "").trim();
+  if (!target) return { ok: false, error: "No .vrf file selected." };
+  if (!fs.existsSync(target)) return { ok: false, error: `Replay file not found: ${target}` };
+  let stat;
+  try { stat = fs.statSync(target); } catch (err) { return { ok: false, error: err?.message || "Cannot read .vrf file." }; }
+
+  fs.mkdirSync(VRF_CACHE_DIR, { recursive: true });
+  const cacheKey = crypto.createHash("sha1")
+    .update(`vrf-v2|${target}|${stat.size}|${Math.round(stat.mtimeMs)}`)
+    .digest("hex")
+    .slice(0, 20);
+  const cacheFile = path.join(VRF_CACHE_DIR, `${cacheKey}.json`);
+
+  if (fs.existsSync(cacheFile)) {
+    try {
+      const data = JSON.parse(fs.readFileSync(cacheFile, "utf-8"));
+      return { ok: true, data, fileName: path.basename(target), cached: true };
+    } catch {}
+  }
+
+  const extractor = resolveVrfExtractorPath();
+  if (!extractor) {
+    return {
+      ok: false,
+      error: "vrf-extractor binary not found. Build app/tools/vrf-extractor with `dotnet publish -c Release -o app/tools/vrf-extractor/publish`.",
+    };
+  }
+
+  await new Promise((resolve, reject) => {
+    execFile(extractor, [target, cacheFile], { timeout: 120000, windowsHide: true }, (err, _stdout, stderr) => {
+      if (err) {
+        const msg = (stderr || err.message || "vrf-extractor failed").trim();
+        reject(new Error(msg));
+        return;
+      }
+      resolve();
+    });
+  });
+
+  const data = JSON.parse(fs.readFileSync(cacheFile, "utf-8"));
+  await enrichVrfPlayerNames(data);
+  try { fs.writeFileSync(cacheFile, JSON.stringify(data), "utf-8"); } catch {}
+  return { ok: true, data, fileName: path.basename(target), cached: false };
+}
+
+ipcMain.handle("aim:matchDuels:fetchMatch", (_e, payload) => fetchValorantMatch(payload));
+ipcMain.handle("aim:matchDuels:pickAndParseVrf", async (event) => {
+  const win = BrowserWindow.fromWebContents(event.sender) || BrowserWindow.getFocusedWindow();
+  const demosDir = path.join(process.env.LOCALAPPDATA || "", "VALORANT", "Saved", "Demos");
+  const defaultPath = fs.existsSync(demosDir) ? demosDir : app.getPath("documents");
+  const picked = await dialog.showOpenDialog(win, {
+    title: "Select VALORANT Replay (.vrf)",
+    defaultPath,
+    properties: ["openFile"],
+    filters: [{ name: "VALORANT Replay", extensions: ["vrf"] }],
+  });
+  if (picked.canceled || !picked.filePaths?.length) return { ok: false, canceled: true };
+  try {
+    return await parseVrfReplayFile(picked.filePaths[0]);
+  } catch (err) {
+    return { ok: false, error: err?.message || "Failed to parse .vrf replay." };
+  }
+});
+ipcMain.handle("aim:matchDuels:parseVrfPath", async (_e, filePath) => {
+  try {
+    return await parseVrfReplayFile(filePath);
+  } catch (err) {
+    return { ok: false, error: err?.message || "Failed to parse .vrf replay." };
+  }
+});
+ipcMain.handle("aim:matchDuels:stageDuel", (_e, payload) => stageMatchDuel(payload));
+ipcMain.handle("aim:matchDuels:saveToStudio", (_e, { drill, doc }) => studio.save({ drill, doc, type: "aim" }));
 // The player's Discord picture. The game window may not load web images (every
 // non-local request is blocked), so the picture is fetched here and handed over
 // as a small data URL. One picture is kept for the session.

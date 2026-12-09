@@ -1,0 +1,1124 @@
+{
+ "item": {
+  "name": "PEEKING DRILL",
+  "description": "Start behind cover with zero sightline. Jiggle-peek, slice the angle, or deadzone-swing left and right around your cover wall to isolate and clear bots holding angles on both sides—they shoot back, so tuck back behind cover between duels.",
+  "shareCode": "a17a00a0000001c4",
+  "sceneKey": "set-a17a00a0000001c4",
+  "mapId": null,
+  "type": "aim",
+  "sort": 96.7,
+  "status": 1,
+  "featured": false,
+  "playCount": 0,
+  "createTime": "2026-12-08 19:23:00",
+  "updateTime": "2026-12-08 19:23:00"
+ },
+ "scene": {
+  "name": "PEEKING DRILL",
+  "description": "Start behind cover with zero sightline. Jiggle-peek, slice the angle, or deadzone-swing left and right around your cover wall to isolate and clear bots holding angles on both sides—they shoot back, so tuck back behind cover between duels.",
+  "shareCode": "a17a00a0000001c4",
+  "sceneKey": "set-a17a00a0000001c4",
+  "authorNickname": "Peek Corridor",
+  "authorUid": "local",
+  "blockCount": 51,
+  "createTime": "2026-12-08 19:23:00",
+  "updateTime": "2026-12-08 19:23:00",
+  "schemaVersion": 2,
+  "doc": {
+   "schemaVersion": 2,
+   "meta": {
+    "id": "set-a17a00a0000001c4",
+    "name": "PEEKING DRILL",
+    "seed": 261210,
+    "createdAt": 0
+   },
+   "environment": {
+    "skyColor": "#141820",
+    "fogNear": 40,
+    "fogFar": 120,
+    "ambientIntensity": 1.55,
+    "keyLightIntensity": 1.35,
+    "lightingVersion": 2,
+    "fogEnabled": false,
+    "studioArenaSize": 30
+   },
+   "blocks": [
+    {
+     "rotationY": 0,
+     "id": "floor",
+     "shape": "box",
+     "position": {
+      "x": 0,
+      "y": -0.25,
+      "z": -5
+     },
+     "size": {
+      "x": 28,
+      "y": 0.5,
+      "z": 30
+     },
+     "collidable": true,
+     "color": "#22262f",
+     "surface": "tile",
+     "surfaceStyle": "squares",
+     "surfaceScale": 2,
+     "surfaceSeam": "#2f3542"
+    },
+    {
+     "rotationY": 0,
+     "id": "spawn-pad",
+     "shape": "box",
+     "position": {
+      "x": 0,
+      "y": -0.242,
+      "z": 4.1
+     },
+     "size": {
+      "x": 4.4,
+      "y": 0.5,
+      "z": 3
+     },
+     "collidable": false,
+     "bulletCollidable": false,
+     "color": "#1b1f27"
+    },
+    {
+     "rotationY": 0,
+     "id": "spawn-strip",
+     "shape": "box",
+     "position": {
+      "x": 0,
+      "y": 0.012,
+      "z": 2.6
+     },
+     "size": {
+      "x": 4.4,
+      "y": 0.02,
+      "z": 0.08
+     },
+     "collidable": false,
+     "bulletCollidable": false,
+     "color": "#ff5a5f"
+    },
+    {
+     "rotationY": 0,
+     "id": "peek-wall-center",
+     "shape": "box",
+     "position": {
+      "x": 0,
+      "y": 1.9,
+      "z": 1.2
+     },
+     "size": {
+      "x": 5.4,
+      "y": 3.8,
+      "z": 0.9
+     },
+     "collidable": true,
+     "color": "#363e4d",
+     "surface": "tile",
+     "surfaceStyle": "squares",
+     "surfaceScale": 1.2,
+     "surfaceSeam": "#485266"
+    },
+    {
+     "rotationY": 0,
+     "id": "peek-wall-center-cap",
+     "shape": "box",
+     "position": {
+      "x": 0,
+      "y": 3.85,
+      "z": 1.2
+     },
+     "size": {
+      "x": 5.55,
+      "y": 0.12,
+      "z": 1
+     },
+     "collidable": true,
+     "color": "#ff5a5f"
+    },
+    {
+     "rotationY": 0,
+     "id": "peek-wall-center-head",
+     "shape": "box",
+     "position": {
+      "x": 0,
+      "y": 1.62,
+      "z": 1.67
+     },
+     "size": {
+      "x": 5.36,
+      "y": 0.05,
+      "z": 0.03
+     },
+     "collidable": false,
+     "bulletCollidable": false,
+     "color": "#00d2b8"
+    },
+    {
+     "rotationY": 0,
+     "id": "peek-edge-guide--1",
+     "shape": "box",
+     "position": {
+      "x": -2.7,
+      "y": 0.012,
+      "z": 3.2
+     },
+     "size": {
+      "x": 0.08,
+      "y": 0.02,
+      "z": 3.4
+     },
+     "collidable": false,
+     "bulletCollidable": false,
+     "color": "#ff5a5f"
+    },
+    {
+     "rotationY": 0,
+     "id": "peek-edge-guide-1",
+     "shape": "box",
+     "position": {
+      "x": 2.7,
+      "y": 0.012,
+      "z": 3.2
+     },
+     "size": {
+      "x": 0.08,
+      "y": 0.02,
+      "z": 3.4
+     },
+     "collidable": false,
+     "bulletCollidable": false,
+     "color": "#ff5a5f"
+    },
+    {
+     "rotationY": 0,
+     "id": "center-divider",
+     "shape": "box",
+     "position": {
+      "x": 0,
+      "y": 1.9,
+      "z": -9.5
+     },
+     "size": {
+      "x": 2.4,
+      "y": 3.8,
+      "z": 7.5
+     },
+     "collidable": true,
+     "color": "#2d3442",
+     "surface": "tile",
+     "surfaceStyle": "squares",
+     "surfaceScale": 1.5,
+     "surfaceSeam": "#3d4658"
+    },
+    {
+     "rotationY": 0,
+     "id": "center-divider-cap",
+     "shape": "box",
+     "position": {
+      "x": 0,
+      "y": 3.85,
+      "z": -9.5
+     },
+     "size": {
+      "x": 2.55,
+      "y": 0.12,
+      "z": 7.65
+     },
+     "collidable": true,
+     "color": "#f5a623"
+    },
+    {
+     "rotationY": 0,
+     "id": "baffle--1",
+     "shape": "box",
+     "position": {
+      "x": -7.2,
+      "y": 1.8,
+      "z": -4.2
+     },
+     "size": {
+      "x": 2.8,
+      "y": 3.6,
+      "z": 0.9
+     },
+     "collidable": true,
+     "color": "#323a48",
+     "surface": "tile",
+     "surfaceStyle": "squares",
+     "surfaceScale": 1.2,
+     "surfaceSeam": "#434d5f"
+    },
+    {
+     "rotationY": 0,
+     "id": "baffle-cap--1",
+     "shape": "box",
+     "position": {
+      "x": -7.2,
+      "y": 3.65,
+      "z": -4.2
+     },
+     "size": {
+      "x": 2.9,
+      "y": 0.1,
+      "z": 1
+     },
+     "collidable": true,
+     "color": "#00d2b8"
+    },
+    {
+     "rotationY": 0,
+     "id": "baffle-head--1",
+     "shape": "box",
+     "position": {
+      "x": -7.2,
+      "y": 1.62,
+      "z": -3.73
+     },
+     "size": {
+      "x": 2.76,
+      "y": 0.05,
+      "z": 0.03
+     },
+     "collidable": false,
+     "bulletCollidable": false,
+     "color": "#f5a623"
+    },
+    {
+     "rotationY": 0,
+     "id": "zone-sector--1",
+     "shape": "box",
+     "position": {
+      "x": -6.5,
+      "y": -0.242,
+      "z": -10.8
+     },
+     "size": {
+      "x": 9.2,
+      "y": 0.5,
+      "z": 8.8
+     },
+     "collidable": false,
+     "bulletCollidable": false,
+     "color": "#1b2029"
+    },
+    {
+     "rotationY": 0,
+     "id": "baffle-1",
+     "shape": "box",
+     "position": {
+      "x": 7.2,
+      "y": 1.8,
+      "z": -4.2
+     },
+     "size": {
+      "x": 2.8,
+      "y": 3.6,
+      "z": 0.9
+     },
+     "collidable": true,
+     "color": "#323a48",
+     "surface": "tile",
+     "surfaceStyle": "squares",
+     "surfaceScale": 1.2,
+     "surfaceSeam": "#434d5f"
+    },
+    {
+     "rotationY": 0,
+     "id": "baffle-cap-1",
+     "shape": "box",
+     "position": {
+      "x": 7.2,
+      "y": 3.65,
+      "z": -4.2
+     },
+     "size": {
+      "x": 2.9,
+      "y": 0.1,
+      "z": 1
+     },
+     "collidable": true,
+     "color": "#00d2b8"
+    },
+    {
+     "rotationY": 0,
+     "id": "baffle-head-1",
+     "shape": "box",
+     "position": {
+      "x": 7.2,
+      "y": 1.62,
+      "z": -3.73
+     },
+     "size": {
+      "x": 2.76,
+      "y": 0.05,
+      "z": 0.03
+     },
+     "collidable": false,
+     "bulletCollidable": false,
+     "color": "#f5a623"
+    },
+    {
+     "rotationY": 0,
+     "id": "zone-sector-1",
+     "shape": "box",
+     "position": {
+      "x": 6.5,
+      "y": -0.242,
+      "z": -10.8
+     },
+     "size": {
+      "x": 9.2,
+      "y": 0.5,
+      "z": 8.8
+     },
+     "collidable": false,
+     "bulletCollidable": false,
+     "color": "#1b2029"
+    },
+    {
+     "rotationY": 0,
+     "id": "wall-back",
+     "shape": "box",
+     "position": {
+      "x": 0,
+      "y": 3.25,
+      "z": -20
+     },
+     "size": {
+      "x": 28,
+      "y": 6.5,
+      "z": 0.4
+     },
+     "collidable": true,
+     "color": "#2b313e",
+     "surface": "tile",
+     "surfaceStyle": "squares",
+     "surfaceScale": 2,
+     "surfaceSeam": "#384050"
+    },
+    {
+     "rotationY": 0,
+     "id": "wall-front",
+     "shape": "box",
+     "position": {
+      "x": 0,
+      "y": 3.25,
+      "z": 10
+     },
+     "size": {
+      "x": 28,
+      "y": 6.5,
+      "z": 0.4
+     },
+     "collidable": true,
+     "color": "#20252f",
+     "surface": "tile",
+     "surfaceStyle": "squares",
+     "surfaceScale": 2,
+     "surfaceSeam": "#2c3340"
+    },
+    {
+     "rotationY": 0,
+     "id": "wall-left",
+     "shape": "box",
+     "position": {
+      "x": -14,
+      "y": 3.25,
+      "z": -5
+     },
+     "size": {
+      "x": 0.4,
+      "y": 6.5,
+      "z": 30
+     },
+     "collidable": true,
+     "color": "#252b36",
+     "surface": "tile",
+     "surfaceStyle": "squares",
+     "surfaceScale": 2,
+     "surfaceSeam": "#323947"
+    },
+    {
+     "rotationY": 0,
+     "id": "wall-right",
+     "shape": "box",
+     "position": {
+      "x": 14,
+      "y": 3.25,
+      "z": -5
+     },
+     "size": {
+      "x": 0.4,
+      "y": 6.5,
+      "z": 30
+     },
+     "collidable": true,
+     "color": "#252b36",
+     "surface": "tile",
+     "surfaceStyle": "squares",
+     "surfaceScale": 2,
+     "surfaceSeam": "#323947"
+    },
+    {
+     "rotationY": 0,
+     "id": "head-ref-back",
+     "shape": "box",
+     "position": {
+      "x": 0,
+      "y": 1.62,
+      "z": -19.78
+     },
+     "size": {
+      "x": 26,
+      "y": 0.05,
+      "z": 0.04
+     },
+     "collidable": false,
+     "bulletCollidable": false,
+     "color": "#f5a623"
+    },
+    {
+     "rotationY": 0,
+     "id": "plinth-back",
+     "shape": "box",
+     "position": {
+      "x": 0,
+      "y": 0.35,
+      "z": -19.65
+     },
+     "size": {
+      "x": 27.6,
+      "y": 0.7,
+      "z": 0.35
+     },
+     "collidable": true,
+     "color": "#171b23"
+    },
+    {
+     "rotationY": 0,
+     "id": "back-pylon-0",
+     "shape": "box",
+     "position": {
+      "x": -10,
+      "y": 3.25,
+      "z": -19.65
+     },
+     "size": {
+      "x": 0.5,
+      "y": 6.5,
+      "z": 0.4
+     },
+     "collidable": true,
+     "color": "#171b23"
+    },
+    {
+     "rotationY": 0,
+     "id": "back-accent-0",
+     "shape": "box",
+     "position": {
+      "x": -10,
+      "y": 4.1,
+      "z": -19.43
+     },
+     "size": {
+      "x": 0.09,
+      "y": 1.6,
+      "z": 0.04
+     },
+     "collidable": false,
+     "bulletCollidable": false,
+     "color": "#00d2b8"
+    },
+    {
+     "rotationY": 0,
+     "id": "back-pylon-1",
+     "shape": "box",
+     "position": {
+      "x": -5,
+      "y": 3.25,
+      "z": -19.65
+     },
+     "size": {
+      "x": 0.5,
+      "y": 6.5,
+      "z": 0.4
+     },
+     "collidable": true,
+     "color": "#171b23"
+    },
+    {
+     "rotationY": 0,
+     "id": "back-accent-1",
+     "shape": "box",
+     "position": {
+      "x": -5,
+      "y": 4.1,
+      "z": -19.43
+     },
+     "size": {
+      "x": 0.09,
+      "y": 1.6,
+      "z": 0.04
+     },
+     "collidable": false,
+     "bulletCollidable": false,
+     "color": "#00d2b8"
+    },
+    {
+     "rotationY": 0,
+     "id": "back-pylon-2",
+     "shape": "box",
+     "position": {
+      "x": 0,
+      "y": 3.25,
+      "z": -19.65
+     },
+     "size": {
+      "x": 0.5,
+      "y": 6.5,
+      "z": 0.4
+     },
+     "collidable": true,
+     "color": "#171b23"
+    },
+    {
+     "rotationY": 0,
+     "id": "back-accent-2",
+     "shape": "box",
+     "position": {
+      "x": 0,
+      "y": 4.1,
+      "z": -19.43
+     },
+     "size": {
+      "x": 0.09,
+      "y": 1.6,
+      "z": 0.04
+     },
+     "collidable": false,
+     "bulletCollidable": false,
+     "color": "#ff5a5f"
+    },
+    {
+     "rotationY": 0,
+     "id": "back-pylon-3",
+     "shape": "box",
+     "position": {
+      "x": 5,
+      "y": 3.25,
+      "z": -19.65
+     },
+     "size": {
+      "x": 0.5,
+      "y": 6.5,
+      "z": 0.4
+     },
+     "collidable": true,
+     "color": "#171b23"
+    },
+    {
+     "rotationY": 0,
+     "id": "back-accent-3",
+     "shape": "box",
+     "position": {
+      "x": 5,
+      "y": 4.1,
+      "z": -19.43
+     },
+     "size": {
+      "x": 0.09,
+      "y": 1.6,
+      "z": 0.04
+     },
+     "collidable": false,
+     "bulletCollidable": false,
+     "color": "#00d2b8"
+    },
+    {
+     "rotationY": 0,
+     "id": "back-pylon-4",
+     "shape": "box",
+     "position": {
+      "x": 10,
+      "y": 3.25,
+      "z": -19.65
+     },
+     "size": {
+      "x": 0.5,
+      "y": 6.5,
+      "z": 0.4
+     },
+     "collidable": true,
+     "color": "#171b23"
+    },
+    {
+     "rotationY": 0,
+     "id": "back-accent-4",
+     "shape": "box",
+     "position": {
+      "x": 10,
+      "y": 4.1,
+      "z": -19.43
+     },
+     "size": {
+      "x": 0.09,
+      "y": 1.6,
+      "z": 0.04
+     },
+     "collidable": false,
+     "bulletCollidable": false,
+     "color": "#00d2b8"
+    },
+    {
+     "rotationY": 0,
+     "id": "head-ref-side--1",
+     "shape": "box",
+     "position": {
+      "x": -13.78,
+      "y": 1.62,
+      "z": -5
+     },
+     "size": {
+      "x": 0.04,
+      "y": 0.05,
+      "z": 28
+     },
+     "collidable": false,
+     "bulletCollidable": false,
+     "color": "#f5a623"
+    },
+    {
+     "rotationY": 0,
+     "id": "side-pylon--1-0",
+     "shape": "box",
+     "position": {
+      "x": -13.65,
+      "y": 3.25,
+      "z": -16
+     },
+     "size": {
+      "x": 0.4,
+      "y": 6.5,
+      "z": 0.5
+     },
+     "collidable": true,
+     "color": "#171b23"
+    },
+    {
+     "rotationY": 0,
+     "id": "side-pylon--1-1",
+     "shape": "box",
+     "position": {
+      "x": -13.65,
+      "y": 3.25,
+      "z": -10
+     },
+     "size": {
+      "x": 0.4,
+      "y": 6.5,
+      "z": 0.5
+     },
+     "collidable": true,
+     "color": "#171b23"
+    },
+    {
+     "rotationY": 0,
+     "id": "side-pylon--1-2",
+     "shape": "box",
+     "position": {
+      "x": -13.65,
+      "y": 3.25,
+      "z": -4
+     },
+     "size": {
+      "x": 0.4,
+      "y": 6.5,
+      "z": 0.5
+     },
+     "collidable": true,
+     "color": "#171b23"
+    },
+    {
+     "rotationY": 0,
+     "id": "side-pylon--1-3",
+     "shape": "box",
+     "position": {
+      "x": -13.65,
+      "y": 3.25,
+      "z": 2
+     },
+     "size": {
+      "x": 0.4,
+      "y": 6.5,
+      "z": 0.5
+     },
+     "collidable": true,
+     "color": "#171b23"
+    },
+    {
+     "rotationY": 0,
+     "id": "head-ref-side-1",
+     "shape": "box",
+     "position": {
+      "x": 13.78,
+      "y": 1.62,
+      "z": -5
+     },
+     "size": {
+      "x": 0.04,
+      "y": 0.05,
+      "z": 28
+     },
+     "collidable": false,
+     "bulletCollidable": false,
+     "color": "#f5a623"
+    },
+    {
+     "rotationY": 0,
+     "id": "side-pylon-1-0",
+     "shape": "box",
+     "position": {
+      "x": 13.65,
+      "y": 3.25,
+      "z": -16
+     },
+     "size": {
+      "x": 0.4,
+      "y": 6.5,
+      "z": 0.5
+     },
+     "collidable": true,
+     "color": "#171b23"
+    },
+    {
+     "rotationY": 0,
+     "id": "side-pylon-1-1",
+     "shape": "box",
+     "position": {
+      "x": 13.65,
+      "y": 3.25,
+      "z": -10
+     },
+     "size": {
+      "x": 0.4,
+      "y": 6.5,
+      "z": 0.5
+     },
+     "collidable": true,
+     "color": "#171b23"
+    },
+    {
+     "rotationY": 0,
+     "id": "side-pylon-1-2",
+     "shape": "box",
+     "position": {
+      "x": 13.65,
+      "y": 3.25,
+      "z": -4
+     },
+     "size": {
+      "x": 0.4,
+      "y": 6.5,
+      "z": 0.5
+     },
+     "collidable": true,
+     "color": "#171b23"
+    },
+    {
+     "rotationY": 0,
+     "id": "side-pylon-1-3",
+     "shape": "box",
+     "position": {
+      "x": 13.65,
+      "y": 3.25,
+      "z": 2
+     },
+     "size": {
+      "x": 0.4,
+      "y": 6.5,
+      "z": 0.5
+     },
+     "collidable": true,
+     "color": "#171b23"
+    },
+    {
+     "rotationY": 0,
+     "id": "beam-0",
+     "shape": "box",
+     "position": {
+      "x": 0,
+      "y": 6.38,
+      "z": -16
+     },
+     "size": {
+      "x": 27.6,
+      "y": 0.24,
+      "z": 0.3
+     },
+     "collidable": false,
+     "bulletCollidable": false,
+     "color": "#161a21"
+    },
+    {
+     "rotationY": 0,
+     "id": "beam-1",
+     "shape": "box",
+     "position": {
+      "x": 0,
+      "y": 6.38,
+      "z": -10.5
+     },
+     "size": {
+      "x": 27.6,
+      "y": 0.24,
+      "z": 0.3
+     },
+     "collidable": false,
+     "bulletCollidable": false,
+     "color": "#161a21"
+    },
+    {
+     "rotationY": 0,
+     "id": "beam-2",
+     "shape": "box",
+     "position": {
+      "x": 0,
+      "y": 6.38,
+      "z": -5
+     },
+     "size": {
+      "x": 27.6,
+      "y": 0.24,
+      "z": 0.3
+     },
+     "collidable": false,
+     "bulletCollidable": false,
+     "color": "#161a21"
+    },
+    {
+     "rotationY": 0,
+     "id": "beam-3",
+     "shape": "box",
+     "position": {
+      "x": 0,
+      "y": 6.38,
+      "z": 0.5
+     },
+     "size": {
+      "x": 27.6,
+      "y": 0.24,
+      "z": 0.3
+     },
+     "collidable": false,
+     "bulletCollidable": false,
+     "color": "#161a21"
+    },
+    {
+     "rotationY": 0,
+     "id": "beam-4",
+     "shape": "box",
+     "position": {
+      "x": 0,
+      "y": 6.38,
+      "z": 6
+     },
+     "size": {
+      "x": 27.6,
+      "y": 0.24,
+      "z": 0.3
+     },
+     "collidable": false,
+     "bulletCollidable": false,
+     "color": "#161a21"
+    },
+    {
+     "rotationY": 0,
+     "id": "roof-light--1",
+     "shape": "box",
+     "position": {
+      "x": -5.2,
+      "y": 6.47,
+      "z": -5
+     },
+     "size": {
+      "x": 0.45,
+      "y": 0.05,
+      "z": 26
+     },
+     "collidable": false,
+     "bulletCollidable": false,
+     "color": "#f2f5fa"
+    },
+    {
+     "rotationY": 0,
+     "id": "roof-light-1",
+     "shape": "box",
+     "position": {
+      "x": 5.2,
+      "y": 6.47,
+      "z": -5
+     },
+     "size": {
+      "x": 0.45,
+      "y": 0.05,
+      "z": 26
+     },
+     "collidable": false,
+     "bulletCollidable": false,
+     "color": "#f2f5fa"
+    }
+   ],
+   "playerSpawn": {
+    "position": {
+     "x": 0,
+     "y": 0,
+     "z": 4
+    },
+    "yaw": 0
+   },
+   "spawners": [
+    {
+     "id": "spawner-left-holder",
+     "name": "Left Angle Holder",
+     "kind": "area",
+     "actorTemplateId": "actor-left-holder",
+     "position": {
+      "x": -6.5,
+      "y": 0.3,
+      "z": -11
+     },
+     "size": {
+      "x": 6.4,
+      "y": 0,
+      "z": 7.2
+     },
+     "rotationY": 0,
+     "faceTarget": true,
+     "groundSnap": true,
+     "maxAlive": 1,
+     "spawnDelay": [
+      0.9,
+      1.3
+     ]
+    },
+    {
+     "id": "spawner-right-holder",
+     "name": "Right Angle Holder",
+     "kind": "area",
+     "actorTemplateId": "actor-right-holder",
+     "position": {
+      "x": 6.5,
+      "y": 0.3,
+      "z": -11
+     },
+     "size": {
+      "x": 6.4,
+      "y": 0,
+      "z": 7.2
+     },
+     "rotationY": 0,
+     "faceTarget": true,
+     "groundSnap": true,
+     "maxAlive": 1,
+     "spawnDelay": [
+      0.9,
+      1.3
+     ]
+    }
+   ],
+   "actors": [
+    {
+     "id": "actor-left-holder",
+     "name": "Left Holder",
+     "body": {
+      "shape": "humanoid",
+      "headSize": 1,
+      "bodyWidth": 0.44,
+      "bodyHeight": 0,
+      "look": "jett",
+      "weapon": "vandal"
+     },
+     "color": "#ff4655",
+     "behaviors": [
+      {
+       "kind": "respawn",
+       "delay": [
+        0.9,
+        1.3
+       ],
+       "mode": "reSpawner"
+      },
+      {
+       "kind": "shooter",
+       "difficulty": "hard",
+       "reaction": [
+        0.22,
+        0.3
+       ],
+       "cadence": "weapon",
+       "aimErrorDeg": 1.6,
+       "maxRangeM": 60,
+       "engage": "stop",
+       "resumeDelay": [
+        0.4,
+        0.8
+       ]
+      }
+     ],
+     "health": 150
+    },
+    {
+     "id": "actor-right-holder",
+     "name": "Right Holder",
+     "body": {
+      "shape": "humanoid",
+      "headSize": 1,
+      "bodyWidth": 0.44,
+      "bodyHeight": 0,
+      "look": "reyna",
+      "weapon": "vandal"
+     },
+     "color": "#ff4655",
+     "behaviors": [
+      {
+       "kind": "respawn",
+       "delay": [
+        0.9,
+        1.3
+       ],
+       "mode": "reSpawner"
+      },
+      {
+       "kind": "shooter",
+       "difficulty": "hard",
+       "reaction": [
+        0.22,
+        0.3
+       ],
+       "cadence": "weapon",
+       "aimErrorDeg": 1.6,
+       "maxRangeM": 60,
+       "engage": "stop",
+       "resumeDelay": [
+        0.4,
+        0.8
+       ]
+      }
+     ],
+     "health": 150
+    }
+   ],
+   "rules": {
+    "duration": 60,
+    "scoring": "clicking",
+    "weapon": "vandal",
+    "playerMovable": true,
+    "fireMode": "hold",
+    "playerDeath": "endRound"
+   }
+  }
+ }
+}

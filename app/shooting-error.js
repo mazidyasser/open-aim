@@ -25,18 +25,28 @@
   const mode = () => { try { return localStorage.getItem(MODE_STORAGE_KEY) || "off"; } catch { return "off"; } };
   const setMode = (newMode) => { try { localStorage.setItem(MODE_STORAGE_KEY, newMode); } catch {} sync(); };
 
+  const MOVEMENT_DRILL_CODES = new Set(["a17a0090000001c3", "a17a00a0000001c4"]);
   const firingErrors = new Float32Array(MAX_SHOTS), movementErrors = new Float32Array(MAX_SHOTS);
-  let shotCount = 0, nextSlot = 0; // ring buffer: nextSlot is the next slot to write
-  let canvas = null, context = null, repaintQueued = false, shownMode = "";
+  let shotCount = 0, nextSlot = 0, totalShots = 0, cleanStops = 0; // ring buffer: nextSlot is the next slot to write
+  let canvas = null, context = null, repaintQueued = false, shownMode = "", isMovementDrill = false;
+
+  window.addEventListener("aim-local-round-start", (event) => {
+    isMovementDrill = MOVEMENT_DRILL_CODES.has(event.detail?.id);
+    shotCount = 0; nextSlot = 0; totalShots = 0; cleanStops = 0; shownMode = "";
+    sync();
+  });
 
   window.__aimShot = (shot) => {
     if (!shot || typeof shot.spreadDeg !== "number") return;
     const totalError = Math.max(0, shot.spreadDeg);
     const firingError = Math.min(totalError, typeof shot.firingDeg === "number" ? Math.max(0, shot.firingDeg) : totalError);
+    const moveError = totalError - firingError;
     firingErrors[nextSlot] = firingError;
-    movementErrors[nextSlot] = totalError - firingError;
+    movementErrors[nextSlot] = moveError;
     nextSlot = (nextSlot + 1) % MAX_SHOTS;
     if (shotCount < MAX_SHOTS) shotCount++;
+    totalShots++;
+    if (moveError <= STILL_ERROR_DEG) cleanStops++;
     queueRepaint();
   };
 
@@ -64,17 +74,19 @@
 
   function paint() {
     if (!canvas) return;
-    const showNumbers = mode() === "numbers";
+    const showNumbers = isMovementDrill || mode() === "numbers";
+    const extraHeight = isMovementDrill ? 16 : 0;
     const canvasWidth = AXIS_WIDTH + PLOT_WIDTH + (showNumbers ? NUMBERS_WIDTH : 2);
+    const canvasHeight = CANVAS_HEIGHT + extraHeight;
     const pixelRatio = window.devicePixelRatio || 1;
-    if (canvas.width !== Math.round(canvasWidth * pixelRatio) || canvas.height !== Math.round(CANVAS_HEIGHT * pixelRatio)) {
+    if (canvas.width !== Math.round(canvasWidth * pixelRatio) || canvas.height !== Math.round(canvasHeight * pixelRatio)) {
       canvas.width = Math.round(canvasWidth * pixelRatio);
-      canvas.height = Math.round(CANVAS_HEIGHT * pixelRatio);
+      canvas.height = Math.round(canvasHeight * pixelRatio);
       canvas.style.width = canvasWidth + "px";
-      canvas.style.height = CANVAS_HEIGHT + "px";
+      canvas.style.height = canvasHeight + "px";
     }
     context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-    context.clearRect(0, 0, canvasWidth, CANVAS_HEIGHT);
+    context.clearRect(0, 0, canvasWidth, canvasHeight);
 
     let largestError = 0;
     for (let i = 0; i < shotCount; i++) largestError = Math.max(largestError, firingErrors[i] + movementErrors[i]);
@@ -121,14 +133,26 @@
       drawLabel(lastSlot < 0 ? "-" : `${movementErrors[lastSlot].toFixed(2)}°`, numbersX, plotTop + 12, MOVEMENT_COLOR, "left");
       drawLabel(lastSlot < 0 ? "-" : `${firingErrors[lastSlot].toFixed(2)}°`, numbersX, plotTop + 27, FIRING_COLOR, "left");
     }
+
+    if (isMovementDrill) {
+      const lastSlot = shotCount ? (nextSlot - 1 + MAX_SHOTS) % MAX_SHOTS : -1;
+      const pct = totalShots ? Math.round((cleanStops / totalShots) * 100) : null;
+      const rowY = CANVAS_HEIGHT + 12;
+      context.font = "700 10px Bahnschrift, Segoe UI, sans-serif";
+      drawLabel(pct === null ? "Clean stops: -" : `Clean stops: ${pct}%`, 0, rowY, "#e5ebf5", "left");
+      if (lastSlot >= 0) {
+        const clean = movementErrors[lastSlot] <= STILL_ERROR_DEG;
+        drawLabel(clean ? "DEADZONE" : "MOVING", canvasWidth - 2, rowY, clean ? "#4ade80" : MOVEMENT_COLOR, "right");
+      }
+    }
   }
 
   // Shown during rounds only (the round view is .al-aimlab-root), and reset for each round.
   let inRound = false;
   function sync() {
     const round = !!document.querySelector(".al-aimlab-root");
-    if (round !== inRound) { inRound = round; shotCount = 0; nextSlot = 0; shownMode = ""; }
-    const currentMode = round ? mode() : "off";
+    if (round !== inRound) { inRound = round; shotCount = 0; nextSlot = 0; totalShots = 0; cleanStops = 0; shownMode = ""; if (!round) isMovementDrill = false; }
+    const currentMode = !round ? "off" : isMovementDrill ? "numbers" : mode();
     if (currentMode !== "off" && !canvas) createCanvas();
     if (canvas) canvas.style.display = currentMode !== "off" ? "" : "none";
     if (currentMode !== shownMode) { shownMode = currentMode; if (currentMode !== "off") paint(); }
